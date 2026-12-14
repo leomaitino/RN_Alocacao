@@ -332,20 +332,39 @@ def filtrar_outliers_vp(serie: pd.Series, tol: float = 0.25) -> pd.Series:
 # 6. CVM — CDA (carteira) com look-through
 # ---------------------------------------------------------------------------
 
-def localizar_cda(cache_dir: Path, forcar: str | None) -> Path | None:
-    cands = [forcar] if forcar else [f"{y}{m:02d}" for (y, m) in (meses_atras(k) for k in range(1, 5))]
+CDA_MESES_JANELA = 6        # quantos meses fechados de CDA avaliar por fundo
+CDA_CONFID_ACEITAVEL = 0.25  # carteira é considerada "aberta" com até 25% do PL confidencial
+EXPOSICAO_MINIMA_ALERTA = 0.0025  # evento de emissor só vira alerta se a exposição for ≥ 0,25% do PL do fundo
+
+
+def localizar_cdas(cache_dir: Path, forcar: str | None, n_meses: int = CDA_MESES_JANELA) -> list[tuple[str, Path]]:
+    """
+    Devolve [(AAAAMM, zip)] dos últimos `n_meses` meses de CDA já fechados,
+    do mais recente para o mais antigo.
+
+    Por que vários meses: a CVM permite manter posições confidenciais por até
+    90 dias (prorrogáveis). A CDA mais recente quase sempre vem com a carteira
+    dos FI-Infra escondida, e o MESMO arquivo é republicado depois com as
+    posições abertas. Por isso (a) o cache de cada mês é renovado se tiver mais
+    de 7 dias e (b) a escolha do mês é feita por fundo (ver escolher_carteira).
+    """
+    cands = [forcar] if forcar else [f"{y}{m:02d}" for (y, m) in (meses_atras(k) for k in range(1, n_meses + 3))]
+    out = []
     for aaaamm in cands:
         dest = cache_dir / f'cda_fi_{aaaamm}.zip'
-        # o mês corrente/anterior pode estar publicado só parcialmente (zip de poucos KB);
-        # exige tamanho mínimo para considerar o mês "fechado" — senão volta um mês.
-        ok = dest.exists() or baixar_arquivo(CVM_CDA_URL.format(aaaamm=aaaamm), dest, max_idade_dias=1, timeout=600)
+        ok = baixar_arquivo(CVM_CDA_URL.format(aaaamm=aaaamm), dest, max_idade_dias=7, timeout=600)
+        # o mês mais recente pode estar publicado só parcialmente (zip de poucos KB) → ignora
         if ok and dest.stat().st_size > 3_000_000:
-            log.info(f"CDA: usando {dest.name} ({dest.stat().st_size/1e6:.1f} MB)")
-            return dest
-        if ok:
-            log.info(f"CDA: {dest.name} ainda parcial ({dest.stat().st_size/1e3:.0f} KB) — tentando mês anterior")
-    log.warning("CDA: nenhum mês disponível")
-    return None
+            out.append((aaaamm, dest))
+        elif ok:
+            log.info(f"CDA: {dest.name} ainda parcial ({dest.stat().st_size/1e3:.0f} KB) — ignorado")
+        if len(out) >= (1 if forcar else n_meses):
+            break
+    if not out:
+        log.warning("CDA: nenhum mês disponível")
+    else:
+        log.info(f"CDA: meses avaliados {[a for a, _ in out]}")
+    return out
 
 
 def carregar_cda(zip_path: Path) -> dict:
@@ -359,17 +378,27 @@ def carregar_cda(zip_path: Path) -> dict:
             for c in ['VL_MERC_POS_FINAL', 'VL_PATRIM_LIQ', 'QT_POS_FINAL']:
                 if c in d.columns:
                     d[c] = pd.to_numeric(d[c], errors='coerce')
+            d = d.reset_index(drop=True)
+            d.attrs['grupos'] = d.groupby('N', sort=False).indices   # CNPJ → posições (acesso O(1) por fundo)
         blocos[k] = d
-    log.info(f"  CDA carregada: " + ', '.join(f"{k}={len(v)}" for k, v in blocos.items()))
+    log.info(f"  CDA {zip_path.stem[-6:]} carregada: " + ', '.join(f"{k}={len(v)}" for k, v in blocos.items()))
     return blocos
 
 
+def _linhas(d: pd.DataFrame, n: str) -> pd.DataFrame:
+    """Linhas do CNPJ `n` num bloco da CDA, usando o índice montado em carregar_cda."""
+    if d is None or d.empty:
+        return pd.DataFrame()
+    idx = d.attrs.get('grupos', {}).get(n)
+    return d.iloc[idx] if idx is not None and len(idx) else d.iloc[0:0]
+
+
 def pl_cda(blocos: dict, n: str) -> float | None:
-    pl = blocos.get('PL', pd.DataFrame())
-    if pl.empty:
+    s = _linhas(blocos.get('PL', pd.DataFrame()), n)
+    if s.empty:
         return None
-    s = pl[pl['N'] == n]['VL_PATRIM_LIQ']
-    return float(s.iloc[0]) if len(s) and pd.notna(s.iloc[0]) else None
+    v = s['VL_PATRIM_LIQ'].iloc[0]
+    return float(v) if pd.notna(v) else None
 
 
 def posicoes_diretas(blocos: dict, n: str) -> list[dict]:
@@ -378,7 +407,7 @@ def posicoes_diretas(blocos: dict, n: str) -> list[dict]:
     for bloco, d in blocos.items():
         if bloco in ('PL', 'CONFID') or d.empty:
             continue
-        s = d[d['N'] == n]
+        s = _linhas(d, n)
         for _, r in s.iterrows():
             v = r.get('VL_MERC_POS_FINAL')
             if v is None or pd.isna(v) or v == 0:
@@ -407,11 +436,8 @@ def posicoes_diretas(blocos: dict, n: str) -> list[dict]:
 
 
 def confidencial_cda(blocos: dict, n: str) -> float:
-    c = blocos.get('CONFID', pd.DataFrame())
-    if c.empty:
-        return 0.0
-    s = c[c['N'] == n]['VL_MERC_POS_FINAL']
-    return float(s.sum()) if len(s) else 0.0
+    s = _linhas(blocos.get('CONFID', pd.DataFrame()), n)
+    return float(s['VL_MERC_POS_FINAL'].sum()) if len(s) else 0.0
 
 
 def look_through(blocos: dict, n_raiz: str, profundidade: int = 3) -> dict:
@@ -446,6 +472,91 @@ def look_through(blocos: dict, n_raiz: str, profundidade: int = 3) -> dict:
 
     explode(n_raiz, 1.0, 0, [])
     return {'pl': pl_raiz, 'posicoes': finais, 'confidencial': confid_total, 'confid_caminhos': caminhos}
+
+
+def montar_carteira_cda(blocos: dict, n: str, snd: pd.DataFrame, cda_ref: str) -> dict | None:
+    """
+    Carteira look-through de um FI-Infra num mês de CDA: classes, debêntures
+    (enriquecidas com o SND), indexadores, cupom médio, emissores e prazo médio.
+    None se o fundo não aparece na CDA do mês. Alertas são calculados depois.
+    """
+    lt = look_through(blocos, n)
+    pl_r = lt['pl']
+    if not pl_r:
+        return None
+    cart = {'fonte': f"CVM CDA {cda_ref} (look-through FIC → master)", 'cda_ref': cda_ref, 'pl_cda': r4(pl_r / 1e6, 2),
+            # confidencial pode somar > 100% do PL quando o FIC tem vários masters
+            # totalmente confidenciais (fator × PL_master em cada nível) — cap em 100%
+            'confidencial_pct': r4(min(1.0, lt['confidencial'] / pl_r), 4),
+            'indexadores': {}, 'cupom_medio': {}, 'ativos': [], 'top_emissores': [], 'alertas': [], 'classes': {}}
+    debs, classes = [], {}
+    for p in lt['posicoes']:
+        classes[p['classe']] = classes.get(p['classe'], 0) + p['valor_lt']
+        if p['classe'] == 'Debêntures':
+            cod = p.get('codigo', '')
+            s = snd.loc[cod] if (not snd.empty and cod in snd.index) else None
+            debs.append({'codigo': cod, 'isin': p.get('isin'), 'vencimento': p.get('vencimento') or (s['vencimento'] if s is not None else None),
+                         'valor_mil': r4(p['valor_lt'] / 1e3, 1), 'pct_pl': r4(p['valor_lt'] / pl_r, 5), 'via': p.get('via'),
+                         'emissor': (s['emissor'] if s is not None else None), 'cnpj_emissor': (s['cnpj_emissor'] if s is not None else None),
+                         'indexador': classificar_indexador(s['indexador']) if s is not None else 'n/d',
+                         'taxa': (fnum(s['taxa']) if s is not None else None),
+                         'incentivada': ((s['incentivada'] == 'S') if s is not None else None),
+                         'garantia': (s['garantia'] if s is not None else None),
+                         'situacao_snd': (s['situacao'] if s is not None else None), 'motivo_saida': (s['motivo_saida'] if s is not None else None)})
+    # agrega debêntures iguais (mesmo código via caminhos diferentes)
+    agg = {}
+    for d in debs:
+        k = d['codigo']
+        if k in agg:
+            agg[k]['valor_mil'] = r4((agg[k]['valor_mil'] or 0) + (d['valor_mil'] or 0), 1)
+            agg[k]['pct_pl'] = r4((agg[k]['pct_pl'] or 0) + (d['pct_pl'] or 0), 5)
+        else:
+            agg[k] = d
+    debs = sorted(agg.values(), key=lambda x: -(x['pct_pl'] or 0))
+    tot_deb = sum((d['pct_pl'] or 0) for d in debs)
+    cart['n_ativos'] = len(debs)
+    cart['debentures_pct_pl'] = r4(tot_deb, 4)
+    cart['classes'] = {k: r4(v / pl_r, 4) for k, v in sorted(classes.items(), key=lambda kv: -kv[1])}
+    cart['cobertura'] = r4(sum(classes.values()) / pl_r, 4)
+    idx_split, cupom_w, cupom_n = {}, {}, {}
+    for d in debs:
+        ix = d['indexador'] or 'n/d'
+        idx_split[ix] = idx_split.get(ix, 0) + (d['pct_pl'] or 0)
+        if d['taxa'] is not None:
+            cupom_w[ix] = cupom_w.get(ix, 0) + d['taxa'] * (d['pct_pl'] or 0)
+            cupom_n[ix] = cupom_n.get(ix, 0) + (d['pct_pl'] or 0)
+    cart['indexadores'] = {k: r4(v / tot_deb, 4) for k, v in idx_split.items()} if tot_deb else {}
+    cart['cupom_medio'] = {k: r4(cupom_w[k] / cupom_n[k], 3) for k in cupom_w if cupom_n.get(k)}
+    em = {}
+    for d in debs:
+        e = d['emissor'] or f"(código {d['codigo']})"
+        em[e] = em.get(e, 0) + (d['pct_pl'] or 0)
+    cart['top_emissores'] = [{'emissor': k, 'pct_pl': r4(v, 5)} for k, v in sorted(em.items(), key=lambda kv: -kv[1])[:15]]
+    cart['n_emissores'] = len(em)
+    cart['pct_incentivadas'] = r4(sum((d['pct_pl'] or 0) for d in debs if d['incentivada']) / tot_deb, 4) if tot_deb else None
+    cart['ativos'] = debs
+    # vencimento médio ponderado (anos)
+    vs = [(pd.to_datetime(d['vencimento'], errors='coerce', dayfirst=('/' in str(d['vencimento']))), d['pct_pl'] or 0) for d in debs if d['vencimento']]
+    vs = [(v, w) for v, w in vs if pd.notna(v)]
+    if vs and sum(w for _, w in vs):
+        cart['prazo_medio_anos'] = r4(sum(((v - pd.Timestamp(HOJE)).days / 365.25) * w for v, w in vs) / sum(w for _, w in vs), 2)
+    return cart
+
+
+def escolher_carteira(cands: list[dict]) -> dict | None:
+    """
+    `cands` = carteiras do mesmo fundo, do mês mais recente para o mais antigo.
+    Regra: o mês MAIS RECENTE cuja carteira já está aberta (confidencial ≤ 25%
+    do PL e com debêntures). Se nenhum mês está aberto, fica o que mostra a
+    maior fatia do PL em debêntures (empate → mais recente).
+    """
+    cands = [c for c in cands if c]
+    if not cands:
+        return None
+    for c in cands:
+        if (c.get('confidencial_pct') or 0) <= CDA_CONFID_ACEITAVEL and (c.get('n_ativos') or 0) > 0:
+            return c
+    return max(cands, key=lambda c: (c.get('debentures_pct_pl') or 0))
 
 
 # ---------------------------------------------------------------------------
@@ -566,6 +677,8 @@ def metricas_preco(close: pd.Series, vol_fin: pd.Series, divs: pd.Series) -> dic
 # ---------------------------------------------------------------------------
 
 SINAL_PARAMS = {'universo': 'Aprovado', 'janela_meses': 12, 'min_obs': 60, 'rebalanceamento': 'mensal'}
+# feriados nacionais de data fixa em que a B3 não abre (móveis — Carnaval, Sexta-feira Santa, Corpus Christi — não são tratados)
+FERIADOS_FIXOS = {(1, 1), (21, 4), (1, 5), (7, 9), (12, 10), (2, 11), (15, 11), (20, 11), (24, 12), (25, 12), (31, 12)}
 
 
 def proximo_dia_util(d: date) -> date:
@@ -612,7 +725,7 @@ def gerar_sinal(registros: list[dict], series: dict, params: dict = SINAL_PARAMS
     peso = r4(1 / len(eleg), 6) if eleg else 0
     hoje = HOJE
     prox = date(hoje.year + (hoje.month == 12), (hoje.month % 12) + 1, 1)
-    while prox.weekday() >= 5:
+    while prox.weekday() >= 5 or (prox.day, prox.month) in FERIADOS_FIXOS:
         prox += timedelta(days=1)
     fundos.sort(key=lambda f: (not f['elegivel'], f['pvp'] if f['pvp'] is not None else 9))
     return {
@@ -671,15 +784,24 @@ def main():
     fiagro = baixar_cvm_fiagro(cache)
     fip = baixar_cvm_fip(args.anos, cache) if any(f['tipo'] == 'FIP-IE' for f in fundos) else pd.DataFrame()
 
-    # ---- CDA + SND
-    blocos, snd = {}, pd.DataFrame()
-    cda_ref = None
+    # ---- CDA + SND: carteira look-through por fundo, no mês mais recente já aberto
+    snd = pd.DataFrame()
+    carteiras_cda, cda_meses = {}, []
     if not args.sem_cda:
-        zp = localizar_cda(cache, args.cda)
-        if zp:
-            blocos = carregar_cda(zp)
-            cda_ref = zp.stem.replace('cda_fi_', '')
+        cdas = localizar_cdas(cache, args.cda)
+        if cdas:
             snd = carregar_snd(cache)
+            cn_infra = [N(f['cnpj']) for f in fundos if f['tipo'] == 'FI-Infra']
+            cands = {n: [] for n in cn_infra}
+            for aaaamm, zp in cdas:          # do mais recente para o mais antigo
+                blocos = carregar_cda(zp)
+                for n in cn_infra:
+                    cands[n].append(montar_carteira_cda(blocos, n, snd, aaaamm))
+                del blocos
+            cda_meses = [a for a, _ in cdas]
+            for n in cn_infra:
+                carteiras_cda[n] = escolher_carteira(cands[n])
+    cda_ref = cda_meses[0] if cda_meses else None
 
     # ---- Monta registros
     registros, series, carteiras = [], {}, {}
@@ -825,89 +947,32 @@ def main():
         reg['dy_mes_cvm'] = dy_cvm; reg['rent_patrimonial_mes_cvm'] = rent_pat_mes
         reg['alocacao'] = aloc
 
-        # --- carteira (CDA look-through) — FI-Infra
-        cart = {'fonte': None, 'cobertura': None, 'confidencial_pct': None, 'n_ativos': None, 'indexadores': {}, 'cupom_medio': {},
+        # --- carteira (CDA look-through) — FI-Infra: mês mais recente já aberto (ver escolher_carteira)
+        cart = {'fonte': None, 'cda_ref': None, 'cobertura': None, 'confidencial_pct': None, 'n_ativos': None, 'indexadores': {}, 'cupom_medio': {},
                 'ativos': [], 'top_emissores': [], 'alertas': [], 'classes': {}}
-        if blocos and tipo == 'FI-Infra':
-            lt = look_through(blocos, n)
-            pl_r = lt['pl']
-            if pl_r:
-                cart['fonte'] = f"CVM CDA {cda_ref} (look-through FIC → master)"
-                cart['pl_cda'] = r4(pl_r / 1e6, 2)
-                # confidencial pode somar > 100% do PL quando o FIC tem vários masters
-                # totalmente confidenciais (fator × PL_master em cada nível) — cap em 100%
-                cart['confidencial_pct'] = r4(min(1.0, lt['confidencial'] / pl_r), 4)
-                debs, classes = [], {}
-                for p in lt['posicoes']:
-                    classes[p['classe']] = classes.get(p['classe'], 0) + p['valor_lt']
-                    if p['classe'] == 'Debêntures':
-                        cod = p.get('codigo', '')
-                        s = snd.loc[cod] if (not snd.empty and cod in snd.index) else None
-                        d = {'codigo': cod, 'isin': p.get('isin'), 'vencimento': p.get('vencimento') or (s['vencimento'] if s is not None else None),
-                             'valor_mil': r4(p['valor_lt'] / 1e3, 1), 'pct_pl': r4(p['valor_lt'] / pl_r, 5), 'via': p.get('via'),
-                             'emissor': (s['emissor'] if s is not None else None), 'cnpj_emissor': (s['cnpj_emissor'] if s is not None else None),
-                             'indexador': classificar_indexador(s['indexador']) if s is not None else 'n/d',
-                             'taxa': (fnum(s['taxa']) if s is not None else None),
-                             'incentivada': ((s['incentivada'] == 'S') if s is not None else None),
-                             'garantia': (s['garantia'] if s is not None else None),
-                             'situacao_snd': (s['situacao'] if s is not None else None), 'motivo_saida': (s['motivo_saida'] if s is not None else None)}
-                        debs.append(d)
-                # agrega debêntures iguais (mesmo código via caminhos diferentes)
-                agg = {}
+        if tipo == 'FI-Infra' and carteiras_cda.get(n):
+            cart = dict(carteiras_cda[n]); cart['alertas'] = []
+            debs = cart['ativos']
+            # alertas: eventos de emissor
+            for ev in eventos:
+                if ev.get('escopo') != 'emissor':
+                    continue
+                exp = 0.0; cods = []
                 for d in debs:
-                    k = d['codigo']
-                    if k in agg:
-                        agg[k]['valor_mil'] = r4((agg[k]['valor_mil'] or 0) + (d['valor_mil'] or 0), 1)
-                        agg[k]['pct_pl'] = r4((agg[k]['pct_pl'] or 0) + (d['pct_pl'] or 0), 5)
-                    else:
-                        agg[k] = d
-                debs = sorted(agg.values(), key=lambda x: -(x['pct_pl'] or 0))
-                tot_deb = sum((d['pct_pl'] or 0) for d in debs)
-                cart['n_ativos'] = len(debs)
-                cart['classes'] = {k: r4(v / pl_r, 4) for k, v in sorted(classes.items(), key=lambda kv: -kv[1])}
-                cart['cobertura'] = r4(sum(classes.values()) / pl_r, 4)
-                idx_split, cupom_w, cupom_n = {}, {}, {}
-                for d in debs:
-                    ix = d['indexador'] or 'n/d'
-                    idx_split[ix] = idx_split.get(ix, 0) + (d['pct_pl'] or 0)
-                    if d['taxa'] is not None:
-                        cupom_w[ix] = cupom_w.get(ix, 0) + d['taxa'] * (d['pct_pl'] or 0)
-                        cupom_n[ix] = cupom_n.get(ix, 0) + (d['pct_pl'] or 0)
-                cart['indexadores'] = {k: r4(v / tot_deb, 4) for k, v in idx_split.items()} if tot_deb else {}
-                cart['cupom_medio'] = {k: r4(cupom_w[k] / cupom_n[k], 3) for k in cupom_w if cupom_n.get(k)}
-                em = {}
-                for d in debs:
-                    e = d['emissor'] or f"(código {d['codigo']})"
-                    em[e] = em.get(e, 0) + (d['pct_pl'] or 0)
-                cart['top_emissores'] = [{'emissor': k, 'pct_pl': r4(v, 5)} for k, v in sorted(em.items(), key=lambda kv: -kv[1])[:15]]
-                cart['n_emissores'] = len(em)
-                cart['pct_incentivadas'] = r4(sum((d['pct_pl'] or 0) for d in debs if d['incentivada']) / tot_deb, 4) if tot_deb else None
-                cart['ativos'] = debs
-                # vencimento médio ponderado (anos)
-                vs = [(pd.to_datetime(d['vencimento'], errors='coerce', dayfirst=('/' in str(d['vencimento']))), d['pct_pl'] or 0) for d in debs if d['vencimento']]
-                vs = [(v, w) for v, w in vs if pd.notna(v)]
-                if vs and sum(w for _, w in vs):
-                    cart['prazo_medio_anos'] = r4(sum(((v - pd.Timestamp(HOJE)).days / 365.25) * w for v, w in vs) / sum(w for _, w in vs), 2)
-                # alertas: eventos de emissor
-                for ev in eventos:
-                    if ev.get('escopo') != 'emissor':
-                        continue
-                    exp = 0.0; cods = []
-                    for d in debs:
-                        if casar_evento_emissor(ev, d.get('emissor') or '', d.get('cnpj_emissor') or '', d['codigo']):
-                            exp += d['pct_pl'] or 0; cods.append(d['codigo'])
-                    if cods:
-                        cart['alertas'].append({'id': ev['id'], 'titulo': ev['titulo'], 'severidade': ev.get('severidade', 'media'),
-                                                'tipo': ev.get('tipo'), 'data': ev.get('data'), 'exposicao_pct_pl': r4(exp, 5), 'codigos': cods,
-                                                'descricao': ev.get('descricao'), 'fonte': ev.get('fonte')})
-                # alertas SND: debênture com situação ≠ Registrado (resgatada, vencida antecipada, etc.)
-                for d in debs:
-                    st = (d.get('situacao_snd') or '')
-                    if st and st != 'Registrado':
-                        cart['alertas'].append({'id': f"snd-{d['codigo']}", 'titulo': f"{d['emissor'] or d['codigo']}: situação SND '{st}'",
-                                                'severidade': 'baixa', 'tipo': 'situacao_snd', 'data': None,
-                                                'exposicao_pct_pl': d['pct_pl'], 'codigos': [d['codigo']],
-                                                'descricao': d.get('motivo_saida') or '', 'fonte': 'ANBIMA SND'})
+                    if casar_evento_emissor(ev, d.get('emissor') or '', d.get('cnpj_emissor') or '', d['codigo']):
+                        exp += d['pct_pl'] or 0; cods.append(d['codigo'])
+                if cods and exp >= EXPOSICAO_MINIMA_ALERTA:
+                    cart['alertas'].append({'id': ev['id'], 'titulo': ev['titulo'], 'severidade': ev.get('severidade', 'media'),
+                                            'tipo': ev.get('tipo'), 'data': ev.get('data'), 'exposicao_pct_pl': r4(exp, 5), 'codigos': cods,
+                                            'descricao': ev.get('descricao'), 'fonte': ev.get('fonte')})
+            # alertas SND: debênture com situação ≠ Registrado (resgatada, vencida antecipada, etc.)
+            for d in debs:
+                st = (d.get('situacao_snd') or '')
+                if st and st != 'Registrado':
+                    cart['alertas'].append({'id': f"snd-{d['codigo']}", 'titulo': f"{d['emissor'] or d['codigo']}: situação SND '{st}'",
+                                            'severidade': 'baixa', 'tipo': 'situacao_snd', 'data': None,
+                                            'exposicao_pct_pl': d['pct_pl'], 'codigos': [d['codigo']],
+                                            'descricao': d.get('motivo_saida') or '', 'fonte': 'ANBIMA SND'})
         # eventos de fundo (qualquer tipo)
         for ev in eventos:
             if ev.get('escopo') == 'fundo' and t in (ev.get('tickers') or []):
@@ -923,6 +988,7 @@ def main():
         reg['cupom_medio'] = cart['cupom_medio']
         reg['carteira_fonte'] = cart['fonte'] or (f"CVM ativo/passivo ({aloc.get('_ref')})" if aloc else None)
         reg['carteira_confidencial_pct'] = cart['confidencial_pct']
+        reg['carteira_ref'] = cart.get('cda_ref')
         reg['stress_nivel'] = cart['stress_nivel']; reg['stress_n_alertas'] = len(cart['alertas']); reg['stress_exposicao_pct_pl'] = cart['stress_exposicao_pct_pl']
         reg['stress_alertas'] = [{'titulo': a['titulo'], 'severidade': a['severidade'], 'exposicao_pct_pl': a.get('exposicao_pct_pl')} for a in cart['alertas'][:5]]
 
@@ -961,6 +1027,8 @@ def main():
         'cobertura_carteira': {'cda_look_through': sum(1 for c in carteiras.values() if c.get('fonte')),
                                'ativo_passivo_cvm': sum(1 for r in registros if r.get('alocacao') and not carteiras[r['ticker']].get('fonte')),
                                'sem_carteira': sum(1 for r in registros if not r.get('alocacao') and not carteiras[r['ticker']].get('fonte'))},
+        'cda_meses_avaliados': cda_meses,
+        'cda_ref_por_fundo': {r['ticker']: r.get('carteira_ref') for r in registros if r.get('carteira_ref')},
         'eventos_stress': len(eventos),
         'fundos_com_alerta': sum(1 for r in registros if r['stress_n_alertas']),
     }

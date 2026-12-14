@@ -16,6 +16,18 @@ Limitações conhecidas e próximos passos, em ordem de valor:
 
 ## 1. Carteira dos FI-Infra com posições confidenciais na CDA
 
+**Atualização 14/12/2026 — escolha do mês da CDA por fundo.** A CVM deixa o
+fundo manter posições confidenciais por até 90 dias e republica o MESMO
+arquivo mensal depois, com a carteira aberta. Usar sempre a CDA mais recente
+escondia carteiras que já eram públicas num mês anterior (em nov/2026 o
+KDIF11 caiu de 78 debêntures visíveis para 0). Agora o pipeline avalia os
+últimos 6 meses fechados (`CDA_MESES_JANELA`), renova o cache de cada mês a
+cada 7 dias e escolhe, por fundo, o mês mais recente com confidencial ≤ 25% do
+PL (`escolher_carteira`); se nenhum mês está aberto, fica o que mostra mais
+debêntures. O mês usado aparece em `carteira_ref` (listados.json), na fonte
+exibida no dashboard e em `meta_listados.json → cda_ref_por_fundo`.
+Consequência: a carteira exibida de um fundo pode ter 3–4 meses de defasagem.
+
 **Estado:** o look-through FIC → master funciona onde a CDA é aberta
 (KDIF11, BINC11, CPTI11, BDIF11, JURO11, RBIF11, IFRI11/IFRA11 parcial, XPID11).
 Sparta (CDII11, DIVS11), Inter (BIDB11), Suno (SNID11), Bocaina (BODB11),
