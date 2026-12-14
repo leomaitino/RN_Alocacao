@@ -79,11 +79,21 @@ AlphaDesk/
   ROTINA MENSAL (atualizar dados + abrir dashboard)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-PASSO 1 — Baixe da ANBIMA (série histórica, Excel) e salve em input/:
-  • IMA-B    → input/IMAB-HISTORICO.xlsx
-  • IMA-B 5  → input/IMAB5-HISTORICO.xlsx
-  • IHFA     → input/IHFA-HISTORICO.xlsx
-  (se o site salvar como .xls, renomeie para .xlsx — o conteúdo já é xlsx)
+PASSO 1 — Índices da ANBIMA em input/:
+  • IMA-B e IMA-B 5 → AUTOMÁTICO desde Dez/2026:
+         python scripts/baixar_anbima.py
+    Completa input/IMAB-HISTORICO.xlsx e input/IMAB5-HISTORICO.xlsx com os
+    dias que faltam (quadro-resumo diário do IMA, público), valida a
+    emenda pelo número-índice e só grava se bater.
+  • IHFA → continua MANUAL (a página antiga da ANBIMA está com erro):
+    baixe a série histórica em data.anbima.com.br e salve como
+    input/IHFA-HISTORICO.xlsx (se vier .xls, renomeie — o conteúdo é xlsx).
+    Sem arquivo novo, o IHFA fica parado na última data; ele só aparece
+    como linha de comparação nos gráficos (não entra em score).
+
+  Se a API do Banco Central estiver fora do ar (HTTP 503), os pipelines
+  de MM e RF tentam de novo algumas vezes e ABORTAM sem gravar nada
+  ("CDI indisponível"). É só rodar de novo mais tarde.
 
 PASSO 2 — Planilha XP (OPCIONAL desde Out/2026).
   As rentabilidades Dia/Mês/Ano/12M/24M/36M, o valor e a data da cota são

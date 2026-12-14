@@ -505,3 +505,39 @@ se a XP confirmar que o layout antigo não volta.
 (passo 2 da rotina mensal).
 
 ---
+
+## 15. ✓ RESOLVIDO — Queda da API do BCB zerava Sharpes e truncava benchmarks.json
+
+**Sintoma (14/12/2026):** com `api.bcb.gov.br` respondendo 503, `baixar_cdi` e
+`baixar_ipca` devolviam série vazia e o pipeline MM seguia em frente: gravou
+`benchmarks.json` só com IMA-B (sem CDI/IPCA+X/IHFA) e `fundos.json` com
+Sharpe/Sortino vazios para os 194 fundos. A saída foi descartada (restaurada
+do último commit) antes de qualquer publicação.
+
+**Fix:** `_get_bcb` com 4 tentativas (espera 5s/15s/30s) e
+`abortar_se_cdi_indisponivel` chamado logo após `baixar_cdi()` nos dois
+pipelines (MM e RF): sem CDI, encerra com código 2 ANTES de salvar, deixando
+`data/` como estava.
+
+**Onde mexer:** `scripts/pipeline_fundos.py` (`_get_bcb`,
+`abortar_se_cdi_indisponivel`, shared com o RF).
+
+---
+
+## 16. ✓ PARCIAL — IMA-B e IMA-B 5 automáticos; IHFA segue manual
+
+**Estado (14/12/2026):** `scripts/baixar_anbima.py` completa
+`input/IMAB-HISTORICO.xlsx` e `input/IMAB5-HISTORICO.xlsx` a partir do
+quadro-resumo diário do IMA (`anbima.com.br/informacoes/ima/ima-sh-down.asp`,
+CSV, uma requisição por dia útil, cache em `data/cache_benchmarks/`). Valida a
+emenda: variação diária publicada × número-índice (tolerância 0,002 p.p.) e
+não grava se falhar. Primeira execução: +46 pregões (06/10 → 11/12/2026),
+desvio máximo 0,00005 p.p.
+
+**Pendente:** IHFA. A página legada (`informacoes/ihfa/ihfa.asp`) devolve
+"erro na leitura do arquivo XML" para qualquer data (problema do lado da
+ANBIMA); os links `arqs/ihfa_*.xls` dão 404. Continua dependendo do download
+manual em data.anbima.com.br. Se a ANBIMA consertar a página, o formulário é
+`IHFA_down.asp` (POST: Idioma, Tipo=1, Dt_Ref, sub=0, saida=csv).
+
+---
