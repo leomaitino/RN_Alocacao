@@ -1,5 +1,5 @@
 {
-  "ultima_atualizacao": "2026-10-28T13:23:31.351551",
+  "ultima_atualizacao": "2026-12-14T11:23:09.023439",
   "total_fundos": 50,
   "no_painel": 22,
   "por_tipo": {
@@ -15,12 +15,12 @@
     "Não Aprovado": 9
   },
   "datas_referencia": {
-    "yahoo": "2026-10-28",
-    "cvm_diario": "2026-10-26",
-    "cvm_fii": "2026-09-01",
-    "cvm_fiagro": "2026-09-01",
+    "yahoo": "2026-12-14",
+    "cvm_diario": "2026-12-10",
+    "cvm_fii": "2026-11-01",
+    "cvm_fiagro": "2026-11-01",
     "cvm_fip": "2026-08-31",
-    "cda": "202608"
+    "cda": "202611"
   },
   "cobertura_vp": {
     "CVM informe mensal FII": 19,
@@ -33,6 +33,33 @@
     "ativo_passivo_cvm": 32,
     "sem_carteira": 1
   },
+  "cda_meses_avaliados": [
+    "202611",
+    "202610",
+    "202609",
+    "202608",
+    "202607",
+    "202606"
+  ],
+  "cda_ref_por_fundo": {
+    "CDII11": "202608",
+    "IFRI11": "202608",
+    "IFRA11": "202608",
+    "JURO11": "202608",
+    "KDIF11": "202610",
+    "BINC11": "202610",
+    "DIVS11": "202608",
+    "XPID11": "202611",
+    "BIDB11": "202608",
+    "CPTI11": "202611",
+    "SNID11": "202611",
+    "BODB11": "202608",
+    "BDIF11": "202608",
+    "IRIF11": "202608",
+    "VINF11": "202608",
+    "OGIN11": "202608",
+    "RBIF11": "202611"
+  },
   "eventos_stress": 15,
-  "fundos_com_alerta": 20
+  "fundos_com_alerta": 27
 }
