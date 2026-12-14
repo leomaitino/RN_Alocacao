@@ -519,8 +519,16 @@ do último commit) antes de qualquer publicação.
 pipelines (MM e RF): sem CDI, encerra com código 2 ANTES de salvar, deixando
 `data/` como estava.
 
+**Complemento (mesmo dia):** a API voltou só pela metade — CDI respondia e o
+IPCA (SGS 433) devolvia HTML com HTTP 200. Por isso `_get_bcb` passou a tratar
+corpo não-JSON como falha, a proteção vale também para o IPCA (sem ele as
+curvas IPCA+X sumiriam do `benchmarks.json`) e `baixar_ipca` ganhou fallback
+para a fonte primária: `baixar_ipca_ibge` (IBGE/SIDRA, tabela 1737, variável
+63). Valores conferidos contra o BCB (ago–nov/2026: −0,32 / 0,82 / 0,14 / 0,36).
+O CDI não tem fonte alternativa oficial: se o BCB cair, o pipeline aborta.
+
 **Onde mexer:** `scripts/pipeline_fundos.py` (`_get_bcb`,
-`abortar_se_cdi_indisponivel`, shared com o RF).
+`abortar_se_cdi_indisponivel`, `baixar_ipca_ibge`, shared com o RF).
 
 ---
 

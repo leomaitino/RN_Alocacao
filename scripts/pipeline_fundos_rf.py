@@ -1331,6 +1331,7 @@ def main():
     serie_cdi  = baixar_cdi()
     abortar_se_cdi_indisponivel(serie_cdi)
     serie_ipca = baixar_ipca()
+    abortar_se_cdi_indisponivel(serie_ipca, 'IPCA')   # sem IPCA as curvas IPCA+X somem do benchmarks.json
 
     # IHFA: prioriza XLSX Anbima local (--ihfa file.xlsx). Para .csv ou
     # download remoto (que normalmente falha), cai pra baixar_ihfa.

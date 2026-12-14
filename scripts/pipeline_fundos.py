@@ -1045,7 +1045,7 @@ def _get_bcb(url: str, tentativas: int = 4) -> requests.Response:
     raise ultimo
 
 
-def abortar_se_cdi_indisponivel(serie_cdi: pd.Series) -> None:
+def abortar_se_cdi_indisponivel(serie_cdi: pd.Series, nome: str = 'CDI') -> None:
     """
     [SHARED-RF] Sem CDI não há Sharpe/Sortino nem benchmarks: gravar os outputs
     nessa condição zera os Sharpes e sobrescreve benchmarks.json sem CDI/IPCA
@@ -1053,7 +1053,7 @@ def abortar_se_cdi_indisponivel(serie_cdi: pd.Series) -> None:
     com código 2, deixando os arquivos da rodada anterior intactos.
     """
     if serie_cdi is None or serie_cdi.empty:
-        log.error("✗ CDI indisponível (API do BCB fora do ar?). Abortando SEM gravar outputs — "
+        log.error(f"✗ {nome} indisponível (API do BCB fora do ar?). Abortando SEM gravar outputs — "
                   "os arquivos em data/ permanecem os da rodada anterior. Rode de novo mais tarde.")
         sys.exit(2)
 
@@ -1092,7 +1092,33 @@ def baixar_ipca(anos: int = 5) -> pd.Series:
         log.info(f"  → IPCA: {len(df)} meses")
         return df
     except Exception as e:
-        log.warning(f"  ✗ Falha IPCA: {e}")
+        log.warning(f"  ✗ Falha IPCA no BCB: {e} — tentando a fonte primária (IBGE/SIDRA)")
+        return baixar_ipca_ibge(anos)
+
+
+IBGE_IPCA_URL = "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%20{}/d/v63%202"
+
+
+def baixar_ipca_ibge(anos: int = 5) -> pd.Series:
+    """
+    IPCA mensal direto do IBGE (SIDRA, tabela 1737, variável 63 = variação
+    mensal %). Fallback para quando a API SGS do BCB está fora do ar: o BCB
+    apenas republica esse dado. Mesmo formato de baixar_ipca: índice = 1º dia
+    do mês, valor em decimal.
+    """
+    try:
+        r = requests.get(IBGE_IPCA_URL.format(anos * 12 + 1), timeout=60)
+        r.raise_for_status()
+        linhas = [x for x in r.json()[1:] if str(x.get('D3C', '')).isdigit() and x.get('V') not in (None, '', '...', '-')]
+        s = pd.Series({pd.Timestamp(int(x['D3C'][:4]), int(x['D3C'][4:6]), 1): float(x['V']) / 100 for x in linhas}, dtype=float).sort_index()
+        inicio = pd.Timestamp(date.today() - timedelta(days=anos * 365)).replace(day=1)
+        s = s[s.index >= inicio]
+        if s.empty:
+            raise ValueError('resposta vazia do IBGE')
+        log.info(f"  → IPCA (IBGE/SIDRA): {len(s)} meses, até {s.index[-1].strftime('%m/%Y')}")
+        return s
+    except Exception as e:
+        log.warning(f"  ✗ Falha IPCA no IBGE: {e}")
         return pd.Series(dtype=float)
 
 
@@ -1586,6 +1612,7 @@ def main():
     serie_cdi  = baixar_cdi()
     abortar_se_cdi_indisponivel(serie_cdi)
     serie_ipca = baixar_ipca()
+    abortar_se_cdi_indisponivel(serie_ipca, 'IPCA')   # sem IPCA as curvas IPCA+X somem do benchmarks.json
     serie_ihfa = baixar_ihfa(caminho_local=args.ihfa)
 
     # IMA-B — carrega do CSV (--imab) ou do benchmarks.json existente
