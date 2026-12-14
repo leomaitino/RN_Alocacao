@@ -40,6 +40,8 @@ import io
 import re
 import zipfile
 import logging
+import sys
+import time
 from datetime import datetime, date, timedelta
 from pathlib import Path
 
@@ -1019,14 +1021,50 @@ BCB_IPCA_URL  = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato
 ANBIMA_IHFA_URL = "https://www.anbima.com.br/informacoes/fundos/resultado-de-indices/arqs/ihfa_diario.csv"
 
 
+def _get_bcb(url: str, tentativas: int = 4) -> requests.Response:
+    """
+    GET na API SGS do BCB com novas tentativas (a API devolve 503 com alguma
+    frequência; caso real em 14/12/2026). Espera 5s, 15s e 30s entre tentativas
+    e relança o último erro se todas falharem.
+    """
+    esperas = [5, 15, 30]
+    ultimo = None
+    for i in range(tentativas):
+        try:
+            r = requests.get(url, timeout=30)
+            r.raise_for_status()
+            if not isinstance(r.json(), list) or not r.json():   # HTML de erro com HTTP 200 → ValueError → nova tentativa
+                raise ValueError('resposta vazia do BCB')
+            return r
+        except Exception as e:
+            ultimo = e
+            if i < tentativas - 1:
+                espera = esperas[min(i, len(esperas) - 1)]
+                log.warning(f"  BCB indisponível ({e.__class__.__name__}: {str(e)[:60]}) — nova tentativa em {espera}s ({i + 1}/{tentativas - 1})")
+                time.sleep(espera)
+    raise ultimo
+
+
+def abortar_se_cdi_indisponivel(serie_cdi: pd.Series) -> None:
+    """
+    [SHARED-RF] Sem CDI não há Sharpe/Sortino nem benchmarks: gravar os outputs
+    nessa condição zera os Sharpes e sobrescreve benchmarks.json sem CDI/IPCA
+    (aconteceu em 14/12/2026 com a API do BCB em 503). Aborta ANTES de salvar,
+    com código 2, deixando os arquivos da rodada anterior intactos.
+    """
+    if serie_cdi is None or serie_cdi.empty:
+        log.error("✗ CDI indisponível (API do BCB fora do ar?). Abortando SEM gravar outputs — "
+                  "os arquivos em data/ permanecem os da rodada anterior. Rode de novo mais tarde.")
+        sys.exit(2)
+
+
 def baixar_cdi(anos: int = 5) -> pd.Series:
     """Retorna série diária do CDI (retorno decimal diário)."""
     log.info("Baixando CDI (BCB)...")
     inicio = (date.today() - timedelta(days=anos * 365)).strftime('%d/%m/%Y')
     fim = date.today().strftime('%d/%m/%Y')
     try:
-        r = requests.get(BCB_CDI_URL.format(inicio, fim), timeout=30)
-        r.raise_for_status()
+        r = _get_bcb(BCB_CDI_URL.format(inicio, fim))
         data = r.json()
         df = pd.DataFrame(data)
         df['data'] = pd.to_datetime(df['data'], dayfirst=True)
@@ -1045,8 +1083,7 @@ def baixar_ipca(anos: int = 5) -> pd.Series:
     inicio = (date.today() - timedelta(days=anos * 365)).strftime('%d/%m/%Y')
     fim = date.today().strftime('%d/%m/%Y')
     try:
-        r = requests.get(BCB_IPCA_URL.format(inicio, fim), timeout=30)
-        r.raise_for_status()
+        r = _get_bcb(BCB_IPCA_URL.format(inicio, fim))
         data = r.json()
         df = pd.DataFrame(data)
         df['data'] = pd.to_datetime(df['data'], dayfirst=True)
@@ -1547,6 +1584,7 @@ def main():
     # --- 5. Benchmarks
     log.info("\n[Benchmarks]")
     serie_cdi  = baixar_cdi()
+    abortar_se_cdi_indisponivel(serie_cdi)
     serie_ipca = baixar_ipca()
     serie_ihfa = baixar_ihfa(caminho_local=args.ihfa)
 

@@ -84,7 +84,7 @@ from pipeline_fundos import (  # noqa: E402
     calcular_volatilidade, calcular_sharpe, calcular_sortino,
     calcular_drawdown_max, calcular_var_95, calcular_calmar,
     RENT_CAMPOS, calcular_rentabilidades_cvm, aplicar_rentabilidades_cvm,
-    baixar_cdi, baixar_ipca, baixar_ihfa, _parsear_csv_ihfa,
+    baixar_cdi, baixar_ipca, baixar_ihfa, _parsear_csv_ihfa, abortar_se_cdi_indisponivel,
     construir_ipca_mais_spread,
     _serie_para_dict, calcular_acumulado,
     _to_serializable,
@@ -1329,6 +1329,7 @@ def main():
     # 5. Benchmarks: CDI + IPCA + IHFA + IMA-B (longo) + IMA-B 5
     log.info("\n[Benchmarks]")
     serie_cdi  = baixar_cdi()
+    abortar_se_cdi_indisponivel(serie_cdi)
     serie_ipca = baixar_ipca()
 
     # IHFA: prioriza XLSX Anbima local (--ihfa file.xlsx). Para .csv ou
