@@ -1,6 +1,6 @@
 {
  "_instrucoes": "Universo do Dashboard de Fundos Listados (renda fixa: FI-Infra, FII de papel, Fiagro de papel). Fonte de verdade editável. no_painel=true → veio da planilha 'Painel Fundos Listados' (Out/2026). status: Aprovado | Não Aprovado | Sugerido | Candidato. CNPJ do veículo LISTADO (FIC), confirmado por P/VP cota CVM × preço B3 em Out/2026. Campos cadastrais (gestor, administrador, taxa_adm) vêm de investidor10/fundsexplorer/relatórios e são manuais.",
- "_atualizado_em": "2026-10-06",
+ "_atualizado_em": "2026-12-28",
  "_excluidos_da_planilha": [
   {
    "ticker": "XPIE11",
@@ -56,7 +56,19 @@
    "status": "Aprovado",
    "no_painel": true,
    "tir_relatorio": "CDI+1,22%",
-   "obs": ""
+   "obs": "",
+   "proventos_manual": [
+    {
+     "data": "2026-04-01",
+     "valor": 1.2,
+     "fonte": "fiis.com.br, consulta 28/12/2026"
+    },
+    {
+     "data": "2026-10-01",
+     "valor": 1.0,
+     "fonte": "fiis.com.br, consulta 28/12/2026"
+    }
+   ]
   },
   {
    "ticker": "IFRA11",
@@ -71,7 +83,19 @@
    "status": "Aprovado",
    "no_painel": true,
    "tir_relatorio": "IPCA+9,5%",
-   "obs": ""
+   "obs": "",
+   "proventos_manual": [
+    {
+     "data": "2026-04-01",
+     "valor": 1.05,
+     "fonte": "fiis.com.br, consulta 28/12/2026"
+    },
+    {
+     "data": "2026-10-01",
+     "valor": 0.85,
+     "fonte": "fiis.com.br, consulta 28/12/2026"
+    }
+   ]
   },
   {
    "ticker": "JURO11",
@@ -101,7 +125,14 @@
    "status": "Aprovado",
    "no_painel": true,
    "tir_relatorio": "IPCA+10,25%",
-   "obs": ""
+   "obs": "",
+   "proventos_manual": [
+    {
+     "data": "2026-04-01",
+     "valor": 1.45,
+     "fonte": "fiis.com.br, consulta 28/12/2026"
+    }
+   ]
   },
   {
    "ticker": "BINC11",
@@ -116,7 +147,19 @@
    "status": "Aprovado",
    "no_painel": true,
    "tir_relatorio": "CDI+0,0%",
-   "obs": ""
+   "obs": "",
+   "proventos_manual": [
+    {
+     "data": "2026-04-01",
+     "valor": 1.5,
+     "fonte": "fiis.com.br, consulta 28/12/2026"
+    },
+    {
+     "data": "2026-10-01",
+     "valor": 0.2,
+     "fonte": "fiis.com.br, consulta 28/12/2026"
+    }
+   ]
   },
   {
    "ticker": "AZIN11",

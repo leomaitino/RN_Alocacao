@@ -5969,6 +5969,30 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.01303,
+    "codigos": [
+     "RIS414",
+     "RSAN26",
+     "RIS412",
+     "RISP12",
+     "RISP22",
+     "RISP14",
+     "RSAN44",
+     "RSAN16",
+     "RIS422",
+     "RIS424",
+     "RSAN25",
+     "RSAN34"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "comerc-waiver-2026",
     "titulo": "Comerc Energia: alavancagem 6,1× e waiver de covenant (≤ 5,75× até jun/2027)",
     "severidade": "media",
@@ -6013,9 +6037,9 @@
   "cobertura": 1.986,
   "n_emissores": 187,
   "pct_incentivadas": 0.8985,
-  "prazo_medio_anos": 9.12,
+  "prazo_medio_anos": 9.08,
   "stress_nivel": 2,
-  "stress_exposicao_pct_pl": 0.02018
+  "stress_exposicao_pct_pl": 0.03321
  },
  "IFRI11": {
   "fonte": "CVM CDA 202608 (look-through FIC → master)",
@@ -7939,6 +7963,25 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.04541,
+    "codigos": [
+     "RSAN26",
+     "RIS414",
+     "GSTS14",
+     "RSAN16",
+     "RISP14",
+     "RISP24",
+     "GSTS24"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "brisanet-alavancagem",
     "titulo": "Brisanet: alavancagem sobe para 2,4× (de 1,5×) com juros altos; novas emissões incentivadas",
     "severidade": "baixa",
@@ -7969,9 +8012,9 @@
   "cobertura": 1.0355,
   "n_emissores": 94,
   "pct_incentivadas": 0.8646,
-  "prazo_medio_anos": 11.23,
-  "stress_nivel": 1,
-  "stress_exposicao_pct_pl": 0.00487
+  "prazo_medio_anos": 11.19,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.05028
  },
  "IFRA11": {
   "fonte": "CVM CDA 202608 (look-through FIC → master)",
@@ -9445,6 +9488,24 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.04242,
+    "codigos": [
+     "RSAN26",
+     "GSTS14",
+     "RISP22",
+     "RIS424",
+     "RISP24",
+     "GSTS24"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "brisanet-alavancagem",
     "titulo": "Brisanet: alavancagem sobe para 2,4× (de 1,5×) com juros altos; novas emissões incentivadas",
     "severidade": "baixa",
@@ -9471,9 +9532,9 @@
   "cobertura": 1.0196,
   "n_emissores": 80,
   "pct_incentivadas": 0.958,
-  "prazo_medio_anos": 11.81,
-  "stress_nivel": 1,
-  "stress_exposicao_pct_pl": 0.00499
+  "prazo_medio_anos": 11.77,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.04741
  },
  "JURO11": {
   "fonte": "CVM CDA 202608 (look-through FIC → master)",
@@ -14085,6 +14146,28 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.02294,
+    "codigos": [
+     "RIS414",
+     "RSAN26",
+     "RISP22",
+     "RIS422",
+     "RISP14",
+     "RIS412",
+     "RSAN16",
+     "GSTS24",
+     "RSAN44",
+     "RSAN34"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "comerc-waiver-2026",
     "titulo": "Comerc Energia: alavancagem 6,1× e waiver de covenant (≤ 5,75× até jun/2027)",
     "severidade": "media",
@@ -14128,9 +14211,9 @@
   "cobertura": 2.081,
   "n_emissores": 158,
   "pct_incentivadas": 0.969,
-  "prazo_medio_anos": 10.31,
+  "prazo_medio_anos": 10.27,
   "stress_nivel": 2,
-  "stress_exposicao_pct_pl": 0.02424
+  "stress_exposicao_pct_pl": 0.04718
  },
  "KDIF11": {
   "fonte": "CVM CDA 202610 (look-through FIC → master)",
@@ -15491,6 +15574,23 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.05076,
+    "codigos": [
+     "RIS424",
+     "RIS422",
+     "RISP22",
+     "RISP24",
+     "RIS412"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "comerc-waiver-2026",
     "titulo": "Comerc Energia: alavancagem 6,1× e waiver de covenant (≤ 5,75× até jun/2027)",
     "severidade": "media",
@@ -15532,34 +15632,34 @@
   "cobertura": 1.0461,
   "n_emissores": 68,
   "pct_incentivadas": 0.8852,
-  "prazo_medio_anos": 12.73,
+  "prazo_medio_anos": 12.69,
   "stress_nivel": 2,
-  "stress_exposicao_pct_pl": 0.08999
+  "stress_exposicao_pct_pl": 0.14075
  },
  "BINC11": {
-  "fonte": "CVM CDA 202610 (look-through FIC → master)",
-  "cda_ref": "202610",
-  "pl_cda": 1167.28,
+  "fonte": "CVM CDA 202611 (look-through FIC → master)",
+  "cda_ref": "202611",
+  "pl_cda": 1145.52,
   "confidencial_pct": 0.0,
   "indexadores": {
-   "n/d": 0.0771,
-   "IPCA+": 0.5775,
-   "CDI": 0.3256,
-   "Pré": 0.0198
+   "n/d": 0.0867,
+   "CDI": 0.2655,
+   "IPCA+": 0.6114,
+   "Pré": 0.0363
   },
   "cupom_medio": {
-   "IPCA+": 7.418,
-   "CDI": 1.568,
-   "Pré": 13.7
+   "CDI": 1.489,
+   "IPCA+": 7.366,
+   "Pré": 12.513
   },
   "ativos": [
    {
     "codigo": "INEE11",
     "isin": "BRINEEDBS007",
     "vencimento": "2037-12-15",
-    "valor_mil": 58860.5,
-    "pct_pl": 0.05043,
-    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
+    "valor_mil": 60431.8,
+    "pct_pl": 0.05275,
+    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": null,
     "cnpj_emissor": null,
     "indexador": "n/d",
@@ -15570,27 +15670,11 @@
     "motivo_saida": null
    },
    {
-    "codigo": "MGPRA0",
-    "isin": "BRMGPRDBS076",
-    "vencimento": "2042-03-15",
-    "valor_mil": 49815.0,
-    "pct_pl": 0.04267,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "CONCESSAO METROVIARIA DO RIO DE JANEIRO S/A",
-    "cnpj_emissor": "10324624000118",
-    "indexador": "IPCA+",
-    "taxa": 7.8868,
-    "incentivada": true,
-    "garantia": "Real",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
     "codigo": "ASAIA0",
     "isin": "BRASAIDBS093",
     "vencimento": "2029-06-01",
-    "valor_mil": 36820.2,
-    "pct_pl": 0.03154,
+    "valor_mil": 37160.9,
+    "pct_pl": 0.03244,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "SENDAS  DISTRIBUIDORA S/A",
     "cnpj_emissor": "06057223000171",
@@ -15605,8 +15689,8 @@
     "codigo": "OMGE17",
     "isin": "BROMGEDBS0B5",
     "vencimento": "2031-02-15",
-    "valor_mil": 33319.2,
-    "pct_pl": 0.02854,
+    "valor_mil": 33465.8,
+    "pct_pl": 0.02921,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "SERENA GERACAO S.A.",
     "cnpj_emissor": "09149503000106",
@@ -15618,18 +15702,18 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "NTSD36",
-    "isin": "BRNTSDDBS089",
-    "vencimento": "2034-02-15",
-    "valor_mil": 33180.7,
-    "pct_pl": 0.02843,
+    "codigo": "ENTV12",
+    "isin": "BRENTVDBS008",
+    "vencimento": "2030-12-15",
+    "valor_mil": 32412.9,
+    "pct_pl": 0.02829,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "NOVA TRANSPORTADORA DO SUDESTE S.A.  NTS",
-    "cnpj_emissor": "04992714000184",
-    "indexador": "CDI",
-    "taxa": 1.7,
-    "incentivada": false,
-    "garantia": "Quirografária",
+    "emissor": "ENTREVIAS CONCESSIONARIA DE RODOVIAS S.A",
+    "cnpj_emissor": "26664057000189",
+    "indexador": "IPCA+",
+    "taxa": 7.75,
+    "incentivada": true,
+    "garantia": "Real",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
    },
@@ -15637,8 +15721,8 @@
     "codigo": "CRNP13",
     "isin": "BRCRNPDBS024",
     "vencimento": "2047-12-15",
-    "valor_mil": 27213.9,
-    "pct_pl": 0.02331,
+    "valor_mil": 26944.5,
+    "pct_pl": 0.02352,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "CONCESSIONARIA DE RODOVIAS NOROESTE PAULISTA S.A.",
     "cnpj_emissor": "49314049000108",
@@ -15650,27 +15734,11 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "PSAN23",
-    "isin": "BRPSANDBS026",
-    "vencimento": "2030-03-18",
-    "valor_mil": 25683.1,
-    "pct_pl": 0.022,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "PARSAN S.A.",
-    "cnpj_emissor": "44854238000150",
-    "indexador": "CDI",
-    "taxa": 2.7,
-    "incentivada": false,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
     "codigo": "AGVL13",
     "isin": "BRAGVLDBS031",
     "vencimento": "2030-01-15",
-    "valor_mil": 25495.2,
-    "pct_pl": 0.02184,
+    "valor_mil": 26010.2,
+    "pct_pl": 0.02271,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "AGRO INDUSTRIAS DO VALE DO SAO FRANCISCO SA - AGROVALE",
     "cnpj_emissor": "13642699000135",
@@ -15685,8 +15753,8 @@
     "codigo": "CSMGD2",
     "isin": "BRCSMGDBS0T5",
     "vencimento": "2036-03-15",
-    "valor_mil": 24932.3,
-    "pct_pl": 0.02136,
+    "valor_mil": 25206.9,
+    "pct_pl": 0.022,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "COMPANHIA DE SANEAMENTO DE MINAS GERAIS COPASA MG",
     "cnpj_emissor": "17281106000103",
@@ -15698,27 +15766,11 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "USAS22",
-    "isin": "BRUSASDBS025",
-    "vencimento": "2035-09-15",
-    "valor_mil": 24298.6,
-    "pct_pl": 0.02082,
-    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
-    "emissor": "USINA SANTA ADELIA S.A.",
-    "cnpj_emissor": "50376938000189",
-    "indexador": "IPCA+",
-    "taxa": 8.1432,
-    "incentivada": true,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
     "codigo": "AGLT12",
     "isin": "BRAGLTDBS027",
     "vencimento": "2032-06-15",
-    "valor_mil": 23358.1,
-    "pct_pl": 0.02001,
+    "valor_mil": 23858.4,
+    "pct_pl": 0.02083,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "AGEO LESTE TERMINAIS E ARMAZENS GERAIS S.A.",
     "cnpj_emissor": "17233151000192",
@@ -15733,8 +15785,8 @@
     "codigo": "RLMS13",
     "isin": "BRRLMSDBS047",
     "vencimento": "2045-07-15",
-    "valor_mil": 22165.5,
-    "pct_pl": 0.01899,
+    "valor_mil": 22885.2,
+    "pct_pl": 0.01997,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "CONCESSIONARIA DAS RODOVIAS DO LESTE MS S.A.",
     "cnpj_emissor": "48851242000115",
@@ -15746,33 +15798,17 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "CPLDC0",
-    "isin": "BRCPLDDBS0I5",
-    "vencimento": "2037-07-15",
-    "valor_mil": 20219.8,
-    "pct_pl": 0.01732,
+    "codigo": "PSAN23",
+    "isin": "BRPSANDBS026",
+    "vencimento": "2030-03-18",
+    "valor_mil": 20371.7,
+    "pct_pl": 0.01778,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "COPEL  DISTRIBUICAO S/A",
-    "cnpj_emissor": "04368898000106",
-    "indexador": "IPCA+",
-    "taxa": 6.9543,
-    "incentivada": true,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
-    "codigo": "CMGDA4",
-    "isin": "BRCMGDDBS0L9",
-    "vencimento": "2037-10-15",
-    "valor_mil": 19196.5,
-    "pct_pl": 0.01645,
-    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
-    "emissor": "CEMIG DISTRIBUICAO S/A",
-    "cnpj_emissor": "06981180000116",
-    "indexador": "IPCA+",
-    "taxa": 6.7878,
-    "incentivada": true,
+    "emissor": "PARSAN S.A.",
+    "cnpj_emissor": "44854238000150",
+    "indexador": "CDI",
+    "taxa": 2.7,
+    "incentivada": false,
     "garantia": "Quirografária",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
@@ -15781,8 +15817,8 @@
     "codigo": "RSAN25",
     "isin": "BRRSANDBS071",
     "vencimento": "2028-12-05",
-    "valor_mil": 19164.6,
-    "pct_pl": 0.01642,
+    "valor_mil": 19316.5,
+    "pct_pl": 0.01686,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "COMPANHIA RIOGRANDENSE DE SANEAMENTO - CORSAN",
     "cnpj_emissor": "92802784000190",
@@ -15794,11 +15830,43 @@
     "motivo_saida": "nan"
    },
    {
+    "codigo": "CMGDA4",
+    "isin": "BRCMGDDBS0L9",
+    "vencimento": "2037-10-15",
+    "valor_mil": 19089.2,
+    "pct_pl": 0.01666,
+    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
+    "emissor": "CEMIG DISTRIBUICAO S/A",
+    "cnpj_emissor": "06981180000116",
+    "indexador": "IPCA+",
+    "taxa": 6.7878,
+    "incentivada": true,
+    "garantia": "Quirografária",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
+    "codigo": "MGPRA0",
+    "isin": "BRMGPRDBS076",
+    "vencimento": "2042-03-15",
+    "valor_mil": 18986.8,
+    "pct_pl": 0.01658,
+    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
+    "emissor": "CONCESSAO METROVIARIA DO RIO DE JANEIRO S/A",
+    "cnpj_emissor": "10324624000118",
+    "indexador": "IPCA+",
+    "taxa": 7.8868,
+    "incentivada": true,
+    "garantia": "Real",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
     "codigo": "LCAMD3",
     "isin": "BRLCAMDBS0U6",
     "vencimento": "2029-04-15",
-    "valor_mil": 17921.9,
-    "pct_pl": 0.01535,
+    "valor_mil": 18270.8,
+    "pct_pl": 0.01595,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "LOCALIZA RENT A CAR S/A",
     "cnpj_emissor": "16670085000155",
@@ -15810,11 +15878,27 @@
     "motivo_saida": "nan"
    },
    {
+    "codigo": "CEAP12",
+    "isin": "BRCEAPDBS011",
+    "vencimento": "2030-07-15",
+    "valor_mil": 17754.1,
+    "pct_pl": 0.0155,
+    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
+    "emissor": "COMPANHIA DE ELETRICIDADE DO AMAPA - CEA",
+    "cnpj_emissor": "05965546000109",
+    "indexador": "IPCA+",
+    "taxa": 6.5,
+    "incentivada": true,
+    "garantia": "Quirografária",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
     "codigo": "CNRD12",
     "isin": "BRCNRDDBS012",
     "vencimento": "2043-05-15",
-    "valor_mil": 15906.4,
-    "pct_pl": 0.01363,
+    "valor_mil": 15645.3,
+    "pct_pl": 0.01366,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "CONCESSIONARIA DA RODOVIA MS 306 S.A.",
     "cnpj_emissor": "36128741000108",
@@ -15829,8 +15913,8 @@
     "codigo": "CRCF12",
     "isin": "BRCRCFDBS010",
     "vencimento": "2041-03-15",
-    "valor_mil": 15344.2,
-    "pct_pl": 0.01315,
+    "valor_mil": 15461.3,
+    "pct_pl": 0.0135,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "EPR VIAS DO CAFE S.A",
     "cnpj_emissor": "51742485000120",
@@ -15842,43 +15926,11 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "FISI15",
-    "isin": "BRFISIDBS046",
-    "vencimento": "2030-07-15",
-    "valor_mil": 15276.3,
-    "pct_pl": 0.01309,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "FISIA COMERCIO DE PRODUTOS ESPORTIVOS S.A.",
-    "cnpj_emissor": "59546515000134",
-    "indexador": "CDI",
-    "taxa": 0.85,
-    "incentivada": false,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
-    "codigo": "CEROA3",
-    "isin": "BRCERODBS0F5",
-    "vencimento": "2032-05-15",
-    "valor_mil": 15087.2,
-    "pct_pl": 0.01293,
-    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
-    "emissor": "ENERGISA RONDONIA - DISTRIBUIDORA DE ENERGIA S/A",
-    "cnpj_emissor": "05914650000166",
-    "indexador": "Pré",
-    "taxa": 13.7,
-    "incentivada": true,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
     "codigo": "USAS12",
     "isin": "BRUSASDBS017",
     "vencimento": "2032-09-15",
-    "valor_mil": 15053.0,
-    "pct_pl": 0.01289,
+    "valor_mil": 15371.8,
+    "pct_pl": 0.01342,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "USINA SANTA ADELIA S.A.",
     "cnpj_emissor": "50376938000189",
@@ -15890,11 +15942,27 @@
     "motivo_saida": "nan"
    },
    {
+    "codigo": "FISI15",
+    "isin": "BRFISIDBS046",
+    "vencimento": "2030-07-15",
+    "valor_mil": 15351.0,
+    "pct_pl": 0.0134,
+    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
+    "emissor": "FISIA COMERCIO DE PRODUTOS ESPORTIVOS S.A.",
+    "cnpj_emissor": "59546515000134",
+    "indexador": "CDI",
+    "taxa": 0.85,
+    "incentivada": false,
+    "garantia": "Quirografária",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
     "codigo": "RPTA14",
     "isin": "BRRPTADBS041",
     "vencimento": "2036-03-15",
-    "valor_mil": 14704.9,
-    "pct_pl": 0.0126,
+    "valor_mil": 14683.8,
+    "pct_pl": 0.01282,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "CONCESSIONARIA AUTO RAPOSO TAVARES S/A",
     "cnpj_emissor": "10531501000158",
@@ -15906,11 +15974,59 @@
     "motivo_saida": "nan"
    },
    {
+    "codigo": "CEROA3",
+    "isin": "BRCERODBS0F5",
+    "vencimento": "2032-05-15",
+    "valor_mil": 14588.3,
+    "pct_pl": 0.01274,
+    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
+    "emissor": "ENERGISA RONDONIA - DISTRIBUIDORA DE ENERGIA S/A",
+    "cnpj_emissor": "05914650000166",
+    "indexador": "Pré",
+    "taxa": 13.7,
+    "incentivada": true,
+    "garantia": "Quirografária",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
+    "codigo": "USAS22",
+    "isin": "BRUSASDBS025",
+    "vencimento": "2035-09-15",
+    "valor_mil": 12774.2,
+    "pct_pl": 0.01115,
+    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
+    "emissor": "USINA SANTA ADELIA S.A.",
+    "cnpj_emissor": "50376938000189",
+    "indexador": "IPCA+",
+    "taxa": 8.1432,
+    "incentivada": true,
+    "garantia": "Quirografária",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
+    "codigo": "NNAE12",
+    "isin": "BRNNAEDBS013",
+    "vencimento": "2040-12-15",
+    "valor_mil": 11960.3,
+    "pct_pl": 0.01044,
+    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
+    "emissor": "SPE NOVO NORTE AEROPORTOS S.A.",
+    "cnpj_emissor": "48710127000120",
+    "indexador": "IPCA+",
+    "taxa": 9.5,
+    "incentivada": true,
+    "garantia": "Real",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
     "codigo": "ENEVA4",
     "isin": "BRENEVDBS0W3",
     "vencimento": "2036-01-15",
-    "valor_mil": 11477.3,
-    "pct_pl": 0.00983,
+    "valor_mil": 11337.4,
+    "pct_pl": 0.0099,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "ENEVA S.A.",
     "cnpj_emissor": "04423567000121",
@@ -15922,11 +16038,27 @@
     "motivo_saida": "nan"
    },
    {
+    "codigo": "EGIEC1",
+    "isin": "BREGIEDBS0E7",
+    "vencimento": "2028-11-15",
+    "valor_mil": 10745.6,
+    "pct_pl": 0.00938,
+    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
+    "emissor": "ENGIE BRASIL ENERGIA SA",
+    "cnpj_emissor": "02474103000119",
+    "indexador": "Pré",
+    "taxa": 10.9,
+    "incentivada": true,
+    "garantia": "Quirografária",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
     "codigo": "EPRL12",
     "isin": "BREPRLDBS065",
     "vencimento": "2049-03-15",
-    "valor_mil": 10516.2,
-    "pct_pl": 0.00901,
+    "valor_mil": 10490.6,
+    "pct_pl": 0.00916,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "EPR LITORAL PIONEIRO S.A.",
     "cnpj_emissor": "51137031000120",
@@ -15941,8 +16073,8 @@
     "codigo": "RUMOB7",
     "isin": "BRRAILDBS0B5",
     "vencimento": "2033-05-15",
-    "valor_mil": 10322.8,
-    "pct_pl": 0.00884,
+    "valor_mil": 10043.8,
+    "pct_pl": 0.00877,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "RUMO S.A.",
     "cnpj_emissor": "02387241000160",
@@ -15954,27 +16086,11 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "QUAT13",
-    "isin": "BRQUATDBS043",
-    "vencimento": "2034-07-15",
-    "valor_mil": 9850.5,
-    "pct_pl": 0.00844,
-    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
-    "emissor": "ACUCAREIRA QUATA S/A",
-    "cnpj_emissor": "60855574000173",
-    "indexador": "IPCA+",
-    "taxa": 7.8722,
-    "incentivada": true,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
     "codigo": "CAEC22",
     "isin": "BRCAECDBS035",
     "vencimento": "2029-06-15",
-    "valor_mil": 9648.9,
-    "pct_pl": 0.00827,
+    "valor_mil": 9751.8,
+    "pct_pl": 0.00851,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "COMPANHIA DE AGUA E ESGOTO DO CEARA - CAGECE",
     "cnpj_emissor": "07040108000157",
@@ -15986,17 +16102,17 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "RENTQ8",
-    "isin": "BRRENTDBS1N9",
-    "vencimento": "2033-07-14",
-    "valor_mil": 9615.4,
-    "pct_pl": 0.00824,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "LOCALIZA RENT A CAR S/A",
-    "cnpj_emissor": "16670085000155",
-    "indexador": "CDI",
-    "taxa": 1.25,
-    "incentivada": false,
+    "codigo": "CEED12",
+    "isin": "BRCEEDDBS027",
+    "vencimento": "2029-12-15",
+    "valor_mil": 9698.3,
+    "pct_pl": 0.00847,
+    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
+    "emissor": "COMPANHIA ESTADUAL DE DISTRIBUICAO DE ENERGIA ELETRICA - CEEE D",
+    "cnpj_emissor": "08467115000100",
+    "indexador": "IPCA+",
+    "taxa": 7.1498,
+    "incentivada": true,
     "garantia": "Quirografária",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
@@ -16005,8 +16121,8 @@
     "codigo": "AGVL15",
     "isin": "BRAGVLDBS056",
     "vencimento": "2032-07-15",
-    "valor_mil": 9433.7,
-    "pct_pl": 0.00808,
+    "valor_mil": 9679.3,
+    "pct_pl": 0.00845,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "AGRO INDUSTRIAS DO VALE DO SAO FRANCISCO SA - AGROVALE",
     "cnpj_emissor": "13642699000135",
@@ -16021,8 +16137,8 @@
     "codigo": "RUMOA2",
     "isin": "BRRAILDBS019",
     "vencimento": "2029-02-15",
-    "valor_mil": 9375.9,
-    "pct_pl": 0.00803,
+    "valor_mil": 9459.0,
+    "pct_pl": 0.00826,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "RUMO S.A.",
     "cnpj_emissor": "02387241000160",
@@ -16034,60 +16150,12 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "CAEC32",
-    "isin": "BRCAECDBS043",
-    "vencimento": "2031-06-15",
-    "valor_mil": 9162.8,
-    "pct_pl": 0.00785,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "COMPANHIA DE AGUA E ESGOTO DO CEARA - CAGECE",
-    "cnpj_emissor": "07040108000157",
-    "indexador": "CDI",
-    "taxa": 2.5,
-    "incentivada": false,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
-    "codigo": "AGIZ11",
-    "isin": "BRAGIZDBS004",
-    "vencimento": "2047-03-15",
-    "valor_mil": 9029.2,
-    "pct_pl": 0.00774,
-    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
-    "emissor": "AGUAS DA IMPERATRIZ S.A.",
-    "cnpj_emissor": "39523638000142",
-    "indexador": "IPCA+",
-    "taxa": 7.7322,
-    "incentivada": true,
-    "garantia": "Real",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
-    "codigo": "CRTR12",
-    "isin": "BRCRTRDBS027",
-    "vencimento": "2041-08-15",
-    "valor_mil": 8919.6,
-    "pct_pl": 0.00764,
-    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
-    "emissor": "EPR TRIANGULO S.A",
-    "cnpj_emissor": "48127012000108",
-    "indexador": "IPCA+",
-    "taxa": 7.3201,
-    "incentivada": true,
-    "garantia": "Real",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
     "codigo": "JALL13",
     "isin": "BRJALLDBS028",
     "vencimento": "2032-09-15",
-    "valor_mil": 8847.7,
-    "pct_pl": 0.00758,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
+    "valor_mil": 8930.1,
+    "pct_pl": 0.0078,
+    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "JALLES MACHADO S.A.",
     "cnpj_emissor": "02635522000195",
     "indexador": "IPCA+",
@@ -16101,8 +16169,8 @@
     "codigo": "CART13",
     "isin": "BRRPTADBS033",
     "vencimento": "2035-12-15",
-    "valor_mil": 8758.8,
-    "pct_pl": 0.0075,
+    "valor_mil": 8834.6,
+    "pct_pl": 0.00771,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "CONCESSIONARIA AUTO RAPOSO TAVARES S/A",
     "cnpj_emissor": "10531501000158",
@@ -16117,8 +16185,8 @@
     "codigo": "RUMOA3",
     "isin": "BRRAILDBS035",
     "vencimento": "2029-10-15",
-    "valor_mil": 7614.8,
-    "pct_pl": 0.00652,
+    "valor_mil": 7692.0,
+    "pct_pl": 0.00671,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "RUMO S.A.",
     "cnpj_emissor": "02387241000160",
@@ -16133,8 +16201,8 @@
     "codigo": "CSMGB9",
     "isin": "BRCSMGDBS0O6",
     "vencimento": "2034-07-15",
-    "valor_mil": 7124.8,
-    "pct_pl": 0.0061,
+    "valor_mil": 7307.2,
+    "pct_pl": 0.00638,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "COMPANHIA DE SANEAMENTO DE MINAS GERAIS COPASA MG",
     "cnpj_emissor": "17281106000103",
@@ -16146,27 +16214,11 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "TIGR21",
-    "isin": "BRTIGRDBS019",
-    "vencimento": "2028-11-10",
-    "valor_mil": 6988.9,
-    "pct_pl": 0.00599,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "TIGRE S.A PARTICIPACOES",
-    "cnpj_emissor": "84684455000163",
-    "indexador": "CDI",
-    "taxa": 1.7,
-    "incentivada": false,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
     "codigo": "IOCHA5",
     "isin": "BRMYPKDBS0E8",
     "vencimento": "2030-02-05",
-    "valor_mil": 6726.6,
-    "pct_pl": 0.00576,
+    "valor_mil": 6803.7,
+    "pct_pl": 0.00594,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "IOCHPE-MAXION S/A",
     "cnpj_emissor": "61156113000175",
@@ -16181,8 +16233,8 @@
     "codigo": "RUMOA6",
     "isin": "BRRAILDBS084",
     "vencimento": "2031-06-15",
-    "valor_mil": 5941.9,
-    "pct_pl": 0.00509,
+    "valor_mil": 6004.8,
+    "pct_pl": 0.00524,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "RUMO S.A.",
     "cnpj_emissor": "02387241000160",
@@ -16197,8 +16249,8 @@
     "codigo": "ENAT14",
     "isin": "BRENATDBS085",
     "vencimento": "2030-06-15",
-    "valor_mil": 5609.6,
-    "pct_pl": 0.00481,
+    "valor_mil": 5663.9,
+    "pct_pl": 0.00495,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "BRAVA ENERGIA S.A.",
     "cnpj_emissor": "12091809000155",
@@ -16210,18 +16262,34 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "NNAE12",
-    "isin": "BRNNAEDBS013",
-    "vencimento": "2040-12-15",
-    "valor_mil": 5257.8,
-    "pct_pl": 0.0045,
+    "codigo": "RENTQ8",
+    "isin": "BRRENTDBS1N9",
+    "vencimento": "2033-07-14",
+    "valor_mil": 5522.6,
+    "pct_pl": 0.00482,
+    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
+    "emissor": "LOCALIZA RENT A CAR S/A",
+    "cnpj_emissor": "16670085000155",
+    "indexador": "CDI",
+    "taxa": 1.25,
+    "incentivada": false,
+    "garantia": "Quirografária",
+    "situacao_snd": "Registrado",
+    "motivo_saida": "nan"
+   },
+   {
+    "codigo": "SBSPJ8",
+    "isin": "BRSBSPDBS296",
+    "vencimento": "2038-02-15",
+    "valor_mil": 5092.5,
+    "pct_pl": 0.00445,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
-    "emissor": "SPE NOVO NORTE AEROPORTOS S.A.",
-    "cnpj_emissor": "48710127000120",
+    "emissor": "CIA SANEAMENTO BASICO EST. SP - SABESP",
+    "cnpj_emissor": "43776517000180",
     "indexador": "IPCA+",
-    "taxa": 9.5,
+    "taxa": 6.3507,
     "incentivada": true,
-    "garantia": "Real",
+    "garantia": "Quirografária",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
    },
@@ -16229,8 +16297,8 @@
     "codigo": "CAEC23",
     "isin": "BRCAECDBS076",
     "vencimento": "2035-08-07",
-    "valor_mil": 5013.4,
-    "pct_pl": 0.00429,
+    "valor_mil": 5067.6,
+    "pct_pl": 0.00442,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "COMPANHIA DE AGUA E ESGOTO DO CEARA - CAGECE",
     "cnpj_emissor": "07040108000157",
@@ -16245,8 +16313,8 @@
     "codigo": "AXIA18",
     "isin": "BRAXIADBS0C8",
     "vencimento": "2033-02-15",
-    "valor_mil": 4918.5,
-    "pct_pl": 0.00421,
+    "valor_mil": 4874.1,
+    "pct_pl": 0.00425,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "AXIA ENERGIA S.A.",
     "cnpj_emissor": "00001180000126",
@@ -16261,8 +16329,8 @@
     "codigo": "FLLH13",
     "isin": "BRFLLHDBS005",
     "vencimento": "2028-05-24",
-    "valor_mil": 4894.8,
-    "pct_pl": 0.00419,
+    "valor_mil": 4130.1,
+    "pct_pl": 0.00361,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "FLORA PRODUTOS DE HIGIENE E LIMPEZA S.A",
     "cnpj_emissor": "08505736000123",
@@ -16274,18 +16342,18 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "TIGR12",
-    "isin": "BRTIGRDBS027",
-    "vencimento": "2029-10-24",
-    "valor_mil": 4824.3,
-    "pct_pl": 0.00413,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "TIGRE S.A PARTICIPACOES",
-    "cnpj_emissor": "84684455000163",
-    "indexador": "CDI",
-    "taxa": 0.6,
-    "incentivada": false,
-    "garantia": "Quirografária",
+    "codigo": "CRTR12",
+    "isin": "BRCRTRDBS027",
+    "vencimento": "2041-08-15",
+    "valor_mil": 4048.4,
+    "pct_pl": 0.00353,
+    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
+    "emissor": "EPR TRIANGULO S.A",
+    "cnpj_emissor": "48127012000108",
+    "indexador": "IPCA+",
+    "taxa": 7.3201,
+    "incentivada": true,
+    "garantia": "Real",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
    },
@@ -16293,8 +16361,8 @@
     "codigo": "ASSR21",
     "isin": "BRASSRDBS013",
     "vencimento": "2041-06-15",
-    "valor_mil": 3386.5,
-    "pct_pl": 0.0029,
+    "valor_mil": 3396.3,
+    "pct_pl": 0.00296,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "ASSURUA 4 E 5 HOLDING ENERGIA S.A.",
     "cnpj_emissor": "38286323000166",
@@ -16309,8 +16377,8 @@
     "codigo": "ENAT11",
     "isin": "BRENATDBS002",
     "vencimento": "2029-12-15",
-    "valor_mil": 2425.2,
-    "pct_pl": 0.00208,
+    "valor_mil": 2444.8,
+    "pct_pl": 0.00213,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "BRAVA ENERGIA S.A.",
     "cnpj_emissor": "12091809000155",
@@ -16322,18 +16390,18 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "USJE11",
-    "isin": "BRUSJEDBS000",
-    "vencimento": "2032-06-15",
-    "valor_mil": 2143.1,
-    "pct_pl": 0.00184,
-    "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
-    "emissor": "USINA SAO JOSE DA ESTIVA SA ACUCAR E ALCOOL",
-    "cnpj_emissor": "53172300000114",
+    "codigo": "OMGE12",
+    "isin": "BROMGEDBS044",
+    "vencimento": "2028-09-15",
+    "valor_mil": 1969.5,
+    "pct_pl": 0.00172,
+    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
+    "emissor": "SERENA GERACAO S.A.",
+    "cnpj_emissor": "09149503000106",
     "indexador": "IPCA+",
-    "taxa": 8.4401,
+    "taxa": 4.3671,
     "incentivada": true,
-    "garantia": "Real",
+    "garantia": "Quirografária",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
    },
@@ -16341,7 +16409,7 @@
     "codigo": "OMGE41",
     "isin": "BROMGEDBS036",
     "vencimento": "2027-05-15",
-    "valor_mil": 1993.6,
+    "valor_mil": 1954.1,
     "pct_pl": 0.00171,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "SERENA GERACAO S.A.",
@@ -16354,27 +16422,11 @@
     "motivo_saida": "nan"
    },
    {
-    "codigo": "OMGE12",
-    "isin": "BROMGEDBS044",
-    "vencimento": "2028-09-15",
-    "valor_mil": 1950.6,
-    "pct_pl": 0.00167,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "SERENA GERACAO S.A.",
-    "cnpj_emissor": "09149503000106",
-    "indexador": "IPCA+",
-    "taxa": 4.3671,
-    "incentivada": true,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
-   },
-   {
     "codigo": "VERTC7",
     "isin": "BRVERTDBS1R0",
     "vencimento": "2033-03-23",
-    "valor_mil": 1887.6,
-    "pct_pl": 0.00162,
+    "valor_mil": 1909.0,
+    "pct_pl": 0.00167,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "VERT COMPANHIA  SECURITIZADORA",
     "cnpj_emissor": "25005683000109",
@@ -16389,8 +16441,8 @@
     "codigo": "LORTA7",
     "isin": "BRRENTDBS0K7",
     "vencimento": "2031-03-15",
-    "valor_mil": 1646.9,
-    "pct_pl": 0.00141,
+    "valor_mil": 1690.3,
+    "pct_pl": 0.00148,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "LOCALIZA RENT A CAR S/A",
     "cnpj_emissor": "16670085000155",
@@ -16405,8 +16457,8 @@
     "codigo": "JALL24",
     "isin": "BRJALLDBS044",
     "vencimento": "2033-10-17",
-    "valor_mil": 1212.4,
-    "pct_pl": 0.00104,
+    "valor_mil": 1231.0,
+    "pct_pl": 0.00107,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "JALLES MACHADO S.A.",
     "cnpj_emissor": "02635522000195",
@@ -16421,8 +16473,8 @@
     "codigo": "JALL15",
     "isin": "BRJALLDBS051",
     "vencimento": "2034-05-15",
-    "valor_mil": 1129.6,
-    "pct_pl": 0.00097,
+    "valor_mil": 1118.6,
+    "pct_pl": 0.00098,
     "via": "BRAM FIF - CLASSE DE  INVESTIMENTO RF DE INVESTIMENTO EM INFRA CDI  CRED PRIV RE",
     "emissor": "JALLES MACHADO S.A.",
     "cnpj_emissor": "02635522000195",
@@ -16437,8 +16489,8 @@
     "codigo": "ENAT13",
     "isin": "BRENATDBS051",
     "vencimento": "2030-06-15",
-    "valor_mil": 773.8,
-    "pct_pl": 0.00066,
+    "valor_mil": 783.1,
+    "pct_pl": 0.00068,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "BRAVA ENERGIA S.A.",
     "cnpj_emissor": "12091809000155",
@@ -16453,8 +16505,8 @@
     "codigo": "TFLEA9",
     "isin": "BRTFLEDBS0K3",
     "vencimento": "2032-09-09",
-    "valor_mil": 646.7,
-    "pct_pl": 0.00055,
+    "valor_mil": 653.6,
+    "pct_pl": 0.00057,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "LOCALIZA FLEET S/A",
     "cnpj_emissor": "02286479000108",
@@ -16469,8 +16521,8 @@
     "codigo": "ASAIA3",
     "isin": "BRASAIDBS0C5",
     "vencimento": "2029-06-05",
-    "valor_mil": 440.3,
-    "pct_pl": 0.00038,
+    "valor_mil": 445.5,
+    "pct_pl": 0.00039,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "SENDAS  DISTRIBUIDORA S/A",
     "cnpj_emissor": "06057223000171",
@@ -16485,8 +16537,8 @@
     "codigo": "ENTV13",
     "isin": "BRENTVDBS016",
     "vencimento": "2036-12-15",
-    "valor_mil": 435.9,
-    "pct_pl": 0.00037,
+    "valor_mil": 436.5,
+    "pct_pl": 0.00038,
     "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
     "emissor": "ENTREVIAS CONCESSIONARIA DE RODOVIAS S.A",
     "cnpj_emissor": "26664057000189",
@@ -16496,109 +16548,107 @@
     "garantia": "Real",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
-   },
-   {
-    "codigo": "OMGE26",
-    "isin": "BROMGEDBS093",
-    "vencimento": "2031-03-15",
-    "valor_mil": 277.4,
-    "pct_pl": 0.00024,
-    "via": "BRAM FIF - CI RF INCENTIVADO DE INVESTIMENTO EM INFRA 2 CDI CRÉDITO PRIVADO - RE",
-    "emissor": "SERENA GERACAO S.A.",
-    "cnpj_emissor": "09149503000106",
-    "indexador": "CDI",
-    "taxa": 1.25,
-    "incentivada": false,
-    "garantia": "Quirografária",
-    "situacao_snd": "Registrado",
-    "motivo_saida": "nan"
    }
   ],
   "top_emissores": [
    {
     "emissor": "(código INEE11)",
-    "pct_pl": 0.05043
-   },
-   {
-    "emissor": "CONCESSAO METROVIARIA DO RIO DE JANEIRO S/A",
-    "pct_pl": 0.04267
-   },
-   {
-    "emissor": "USINA SANTA ADELIA S.A.",
-    "pct_pl": 0.03371
-   },
-   {
-    "emissor": "SERENA GERACAO S.A.",
-    "pct_pl": 0.03216
+    "pct_pl": 0.05275
    },
    {
     "emissor": "SENDAS  DISTRIBUIDORA S/A",
-    "pct_pl": 0.03192
+    "pct_pl": 0.03283
+   },
+   {
+    "emissor": "SERENA GERACAO S.A.",
+    "pct_pl": 0.03264
    },
    {
     "emissor": "AGRO INDUSTRIAS DO VALE DO SAO FRANCISCO SA - AGROVALE",
-    "pct_pl": 0.02992
+    "pct_pl": 0.03116
    },
    {
     "emissor": "RUMO S.A.",
-    "pct_pl": 0.02848
+    "pct_pl": 0.02898
    },
    {
-    "emissor": "NOVA TRANSPORTADORA DO SUDESTE S.A.  NTS",
-    "pct_pl": 0.02843
+    "emissor": "ENTREVIAS CONCESSIONARIA DE RODOVIAS S.A",
+    "pct_pl": 0.02867
    },
    {
     "emissor": "COMPANHIA DE SANEAMENTO DE MINAS GERAIS COPASA MG",
-    "pct_pl": 0.02746
+    "pct_pl": 0.02838
    },
    {
-    "emissor": "LOCALIZA RENT A CAR S/A",
-    "pct_pl": 0.025
+    "emissor": "USINA SANTA ADELIA S.A.",
+    "pct_pl": 0.02457
    },
    {
     "emissor": "CONCESSIONARIA DE RODOVIAS NOROESTE PAULISTA S.A.",
-    "pct_pl": 0.02331
+    "pct_pl": 0.02352
    },
    {
-    "emissor": "PARSAN S.A.",
-    "pct_pl": 0.022
-   },
-   {
-    "emissor": "COMPANHIA DE AGUA E ESGOTO DO CEARA - CAGECE",
-    "pct_pl": 0.02041
-   },
-   {
-    "emissor": "CONCESSIONARIA AUTO RAPOSO TAVARES S/A",
-    "pct_pl": 0.0201
+    "emissor": "LOCALIZA RENT A CAR S/A",
+    "pct_pl": 0.02225
    },
    {
     "emissor": "AGEO LESTE TERMINAIS E ARMAZENS GERAIS S.A.",
-    "pct_pl": 0.02001
+    "pct_pl": 0.02083
+   },
+   {
+    "emissor": "CONCESSIONARIA AUTO RAPOSO TAVARES S/A",
+    "pct_pl": 0.02053
+   },
+   {
+    "emissor": "CONCESSIONARIA DAS RODOVIAS DO LESTE MS S.A.",
+    "pct_pl": 0.01997
+   },
+   {
+    "emissor": "PARSAN S.A.",
+    "pct_pl": 0.01778
+   },
+   {
+    "emissor": "COMPANHIA RIOGRANDENSE DE SANEAMENTO - CORSAN",
+    "pct_pl": 0.01686
    }
   ],
-  "alertas": [],
+  "alertas": [
+   {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.01686,
+    "codigos": [
+     "RSAN25"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   }
+  ],
   "classes": {
-   "Debêntures": 0.6539,
-   "Títulos públicos": 0.1195,
-   "Cotas de fundos": 0.0975,
-   "Títulos de IF": 0.0739,
-   "Títulos ligados ao agronegócio": 0.0444,
-   "Títulos de Crédito Privado": 0.0095,
-   "Mercado Futuro - Posições vendidas": 0.0014,
-   "Valores a pagar": 0.0014,
-   "Valores a receber": 0.0008,
-   "Outras aplicações": 0.0006,
+   "Debêntures": 0.6086,
+   "Títulos públicos": 0.1642,
+   "Cotas de fundos": 0.0974,
+   "Títulos de IF": 0.0749,
+   "Títulos ligados ao agronegócio": 0.0436,
+   "Títulos de Crédito Privado": 0.01,
+   "Outras operações passivas e exigibilidades": 0.0017,
+   "Valores a pagar": 0.0009,
+   "Mercado Futuro - Posições vendidas": 0.0003,
+   "Valores a receber": 0.0001,
    "Disponibilidades": 0.0,
-   "Mercado Futuro - Posições compradas": -0.0
+   "Mercado Futuro - Posições compradas": 0.0
   },
-  "n_ativos": 60,
-  "debentures_pct_pl": 0.6539,
-  "cobertura": 1.0028,
-  "n_emissores": 40,
-  "pct_incentivadas": 0.5623,
-  "prazo_medio_anos": 8.52,
-  "stress_nivel": 0,
-  "stress_exposicao_pct_pl": 0.0
+  "n_ativos": 56,
+  "debentures_pct_pl": 0.6086,
+  "cobertura": 1.0019,
+  "n_emissores": 38,
+  "pct_incentivadas": 0.6087,
+  "prazo_medio_anos": 7.78,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.01686
  },
  "AZIN11": {
   "fonte": null,
@@ -21862,6 +21912,25 @@
     "fonte": "https://www.clubefiinews.com.br/acoes/comerc-energia-assembleia-geral-debenturistas-waiver-2026"
    },
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.00733,
+    "codigos": [
+     "RSAN16",
+     "RSAN26",
+     "RSAN25",
+     "RIS414",
+     "RISP14",
+     "RSAN44",
+     "RSAN34"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "brisanet-alavancagem",
     "titulo": "Brisanet: alavancagem sobe para 2,4× (de 1,5×) com juros altos; novas emissões incentivadas",
     "severidade": "baixa",
@@ -21893,9 +21962,9 @@
   "cobertura": 1.2372,
   "n_emissores": 163,
   "pct_incentivadas": 0.8961,
-  "prazo_medio_anos": 8.16,
+  "prazo_medio_anos": 8.13,
   "stress_nivel": 2,
-  "stress_exposicao_pct_pl": 0.01496
+  "stress_exposicao_pct_pl": 0.02229
  },
  "KNCR11": {
   "fonte": null,
@@ -22030,7 +22099,7 @@
   "cobertura": 1.0222,
   "n_emissores": 1,
   "pct_incentivadas": 0.0,
-  "prazo_medio_anos": 8.0,
+  "prazo_medio_anos": 7.96,
   "stress_nivel": 3,
   "stress_exposicao_pct_pl": 0.7
  },
@@ -23119,7 +23188,21 @@
     "pct_pl": 0.02078
    }
   ],
-  "alertas": [],
+  "alertas": [
+   {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.01065,
+    "codigos": [
+     "GSTS14"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   }
+  ],
   "classes": {
    "Debêntures": 0.9528,
    "Títulos públicos": 0.0384,
@@ -23133,9 +23216,9 @@
   "cobertura": 1.0573,
   "n_emissores": 56,
   "pct_incentivadas": 0.9438,
-  "prazo_medio_anos": 9.46,
-  "stress_nivel": 0,
-  "stress_exposicao_pct_pl": 0.0
+  "prazo_medio_anos": 9.43,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.01065
  },
  "CPTI11": {
   "fonte": "CVM CDA 202611 (look-through FIC → master)",
@@ -25038,7 +25121,7 @@
   "cobertura": 1.0056,
   "n_emissores": 93,
   "pct_incentivadas": 0.9673,
-  "prazo_medio_anos": 9.87,
+  "prazo_medio_anos": 9.83,
   "stress_nivel": 1,
   "stress_exposicao_pct_pl": 0.01465
  },
@@ -25940,6 +26023,21 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.03647,
+    "codigos": [
+     "RISP24",
+     "RIS424",
+     "RIS412"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "origem-energia-mtm",
     "titulo": "Origem Energia: abertura de taxa (14% → ~16% a.a.) com desvalorização das debêntures prefixadas",
     "severidade": "baixa",
@@ -25979,9 +26077,9 @@
   "cobertura": 1.082,
   "n_emissores": 41,
   "pct_incentivadas": 0.8998,
-  "prazo_medio_anos": 9.11,
-  "stress_nivel": 1,
-  "stress_exposicao_pct_pl": 0.04694
+  "prazo_medio_anos": 9.07,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.08341
  },
  "BODB11": {
   "fonte": "CVM CDA 202608 (look-through FIC → master)",
@@ -26977,6 +27075,25 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.03362,
+    "codigos": [
+     "RISP14",
+     "GSTS14",
+     "RISP12",
+     "RISP22",
+     "RSAN26",
+     "RIS412",
+     "RIS422"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "origem-energia-mtm",
     "titulo": "Origem Energia: abertura de taxa (14% → ~16% a.a.) com desvalorização das debêntures prefixadas",
     "severidade": "baixa",
@@ -27005,9 +27122,9 @@
   "cobertura": 1.1977,
   "n_emissores": 44,
   "pct_incentivadas": 0.8395,
-  "prazo_medio_anos": 10.88,
-  "stress_nivel": 1,
-  "stress_exposicao_pct_pl": 0.04952
+  "prazo_medio_anos": 10.84,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.08314
  },
  "BDIF11": {
   "fonte": "CVM CDA 202608 (look-through FIC → master)",
@@ -28446,6 +28563,22 @@
     "fonte": "https://www.poder360.com.br/poder-infra/light-anuncia-fim-da-recuperacao-judicial/"
    },
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.00777,
+    "codigos": [
+     "RIS424",
+     "RIS422",
+     "RISP24",
+     "RISP22"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "origem-energia-mtm",
     "titulo": "Origem Energia: abertura de taxa (14% → ~16% a.a.) com desvalorização das debêntures prefixadas",
     "severidade": "baixa",
@@ -28475,9 +28608,9 @@
   "cobertura": 1.5804,
   "n_emissores": 68,
   "pct_incentivadas": 0.8991,
-  "prazo_medio_anos": 10.39,
+  "prazo_medio_anos": 10.35,
   "stress_nivel": 2,
-  "stress_exposicao_pct_pl": 0.04861
+  "stress_exposicao_pct_pl": 0.05638
  },
  "IRIM11": {
   "fonte": null,
@@ -29081,7 +29214,21 @@
     "pct_pl": 0.02265
    }
   ],
-  "alertas": [],
+  "alertas": [
+   {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.01273,
+    "codigos": [
+     "AEGPB3"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   }
+  ],
   "classes": {
    "Debêntures": 0.7747,
    "Títulos públicos": 0.1478,
@@ -29096,9 +29243,9 @@
   "cobertura": 1.0019,
   "n_emissores": 28,
   "pct_incentivadas": 0.9152,
-  "prazo_medio_anos": 10.87,
-  "stress_nivel": 0,
-  "stress_exposicao_pct_pl": 0.0
+  "prazo_medio_anos": 10.83,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.01273
  },
  "VINF11": {
   "fonte": "CVM CDA 202608 (look-through FIC → master)",
@@ -29112,7 +29259,7 @@
    "n/d": 0.0152
   },
   "cupom_medio": {
-   "IPCA+": 7.702,
+   "IPCA+": 7.714,
    "Pré": 15.22,
    "CDI": 1.977
   },
@@ -31140,12 +31287,12 @@
     "valor_mil": 184.0,
     "pct_pl": 0.00096,
     "via": "VINLAND INFRAESTRUTURA MASTER I FIF F INC EM INVEST EM DEB DE INFRAESTR RF RESP  > SUBCLASSE SUBORDINADA DO VINLAND INC XP FII EM DEB DE INFRA FIF RF CP RESP LIMIT",
-    "emissor": "RAIZEN S.A.",
-    "cnpj_emissor": "33453598000123",
+    "emissor": "RAIZEN ENERGIA S.A..",
+    "cnpj_emissor": "08070508000178",
     "indexador": "IPCA+",
-    "taxa": 0.0,
+    "taxa": 9.0,
     "incentivada": true,
-    "garantia": "Quirografária",
+    "garantia": "Real",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
    },
@@ -31991,9 +32138,9 @@
     "emissor": "RAIZEN ENERGIA S.A..",
     "cnpj_emissor": "08070508000178",
     "indexador": "IPCA+",
-    "taxa": 0.0,
+    "taxa": 9.0,
     "incentivada": true,
-    "garantia": "Quirografária",
+    "garantia": "Real",
     "situacao_snd": "Registrado",
     "motivo_saida": "nan"
    },
@@ -35422,6 +35569,36 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.0174,
+    "codigos": [
+     "RISP22",
+     "RIS414",
+     "RISP14",
+     "RISP24",
+     "RISP12",
+     "RIS422",
+     "RIS412",
+     "RIS424",
+     "AEGPB3",
+     "GSTS24",
+     "AEGP19",
+     "AEGPA4",
+     "AEGPA9",
+     "AEGPB5",
+     "GSTS14",
+     "PRLG17",
+     "RSAN25",
+     "RSAN26"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "origem-energia-mtm",
     "titulo": "Origem Energia: abertura de taxa (14% → ~16% a.a.) com desvalorização das debêntures prefixadas",
     "severidade": "baixa",
@@ -35474,11 +35651,11 @@
   "n_ativos": 390,
   "debentures_pct_pl": 0.8038,
   "cobertura": 1.0264,
-  "n_emissores": 193,
+  "n_emissores": 192,
   "pct_incentivadas": 0.9138,
-  "prazo_medio_anos": 10.88,
-  "stress_nivel": 1,
-  "stress_exposicao_pct_pl": 0.01509
+  "prazo_medio_anos": 10.84,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.03249
  },
  "KNCA11": {
   "fonte": null,
@@ -38168,7 +38345,28 @@
     "pct_pl": 0.02318
    }
   ],
-  "alertas": [],
+  "alertas": [
+   {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.03043,
+    "codigos": [
+     "GSTS14",
+     "RISP12",
+     "RIS414",
+     "RISP22",
+     "RISP14",
+     "RIS422",
+     "RIS424",
+     "GSTS24"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   }
+  ],
   "classes": {
    "Debêntures": 0.8913,
    "Títulos de IF": 0.1508,
@@ -38184,9 +38382,9 @@
   "cobertura": 1.3177,
   "n_emissores": 64,
   "pct_incentivadas": 1.0,
-  "prazo_medio_anos": 8.89,
-  "stress_nivel": 0,
-  "stress_exposicao_pct_pl": 0.0
+  "prazo_medio_anos": 8.85,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.03043
  },
  "RBIF11": {
   "fonte": "CVM CDA 202611 (look-through FIC → master)",
@@ -38875,6 +39073,20 @@
   ],
   "alertas": [
    {
+    "id": "aegea-rating-2026",
+    "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+    "severidade": "media",
+    "tipo": "rebaixamento",
+    "data": "2026-04-20",
+    "exposicao_pct_pl": 0.00974,
+    "codigos": [
+     "CYAR11",
+     "CEAM11"
+    ],
+    "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+    "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+   },
+   {
     "id": "origem-energia-mtm",
     "titulo": "Origem Energia: abertura de taxa (14% → ~16% a.a.) com desvalorização das debêntures prefixadas",
     "severidade": "baixa",
@@ -38905,8 +39117,8 @@
   "cobertura": 0.9831,
   "n_emissores": 31,
   "pct_incentivadas": 0.9835,
-  "prazo_medio_anos": 11.1,
-  "stress_nivel": 1,
-  "stress_exposicao_pct_pl": 0.0559
+  "prazo_medio_anos": 11.06,
+  "stress_nivel": 2,
+  "stress_exposicao_pct_pl": 0.06564
  }
 }

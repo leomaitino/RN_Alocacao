@@ -1,12 +1,37 @@
 {
   "_instrucoes": "Eventos de stress curados manualmente. escopo='emissor' casa com a carteira look-through dos FI-Infra (por cnpj_emissor, emissor_regex sobre o nome normalizado em maiúsculas sem acento, codigos ou prefixo_codigo da debênture). escopo='fundo' anexa o alerta diretamente aos tickers listados (usado para FII/Fiagro, cuja carteira não é pública na CVM). severidade: alta | media | baixa. Datas em YYYY-MM-DD. Atualizar a cada rodada mensal.",
-  "_atualizado_em": "2026-10-06",
+  "_atualizado_em": "2026-12-28",
   "eventos": [
+    {
+      "id": "raizen-re-2026",
+      "escopo": "emissor",
+      "emissor_regex": "^RAIZEN",
+      "tipo": "recuperacao_extrajudicial",
+      "severidade": "alta",
+      "data": "2026-03-10",
+      "titulo": "Raízen: recuperação extrajudicial de R$ 65 bi, com conversão de parte da dívida em ações",
+      "descricao": "Pedido em 10/03/2026 após vencimento antecipado de debêntures. Rating nacional de AAA para CCC. Debenturistas aprovaram adesão ao plano em junho/2026.",
+      "fonte": "https://www.novacana.com/noticias/credores-emissao-debentures-raizen-aderem-plano-recuperacao-180626"
+    },
+    {
+      "id": "aegea-rating-2026",
+      "escopo": "emissor",
+      "emissor_regex": "^AEGEA|^AGUAS DO RIO|^AGUAS DE TERESINA|^AMBIENTAL CEARA|RIOGRANDENSE DE SANEAMENTO|^PROLAGOS",
+      "tipo": "rebaixamento",
+      "severidade": "media",
+      "data": "2026-04-20",
+      "titulo": "Grupo Aegea (Águas do Rio, Corsan, Teresina): rating nacional cortado para brA, perspectiva negativa",
+      "descricao": "S&P cortou o rating nacional de brAA+ para brAA- e depois brA (20/04/2026) após atraso nas demonstrações e revisão do balanço; alavancagem perto do limite de 4x. Itaú BBA aponta que as dívidas da Águas do Rio não têm mais gatilho de vencimento antecipado ligado à controladora. Sem inadimplência localizada. Exposição = soma das empresas do grupo na carteira.",
+      "fonte": "https://conteudos.xpi.com.br/renda-fixa/relatorios/aegea-atraso-nas-demonstracoes-financeiras-e-desdobramentos/"
+    },
     {
       "id": "oxe-energia-2025",
       "escopo": "emissor",
       "emissor_regex": "OXE ENERGIA|OXE ",
-      "prefixo_codigo": ["OXEE", "OXEN"],
+      "prefixo_codigo": [
+        "OXEE",
+        "OXEN"
+      ],
       "tipo": "reestruturacao",
       "severidade": "alta",
       "data": "2025-10-01",
@@ -17,8 +42,16 @@
     {
       "id": "agrogalaxy-rj-2024",
       "escopo": "fundo",
-      "tickers": ["AAZQ11", "BBGO11", "CPTR11", "JGPX11", "XPCA11"],
-      "exposicao_pct_pl": {"XPCA11": 0.082},
+      "tickers": [
+        "AAZQ11",
+        "BBGO11",
+        "CPTR11",
+        "JGPX11",
+        "XPCA11"
+      ],
+      "exposicao_pct_pl": {
+        "XPCA11": 0.082
+      },
       "tipo": "recuperacao_judicial",
       "severidade": "alta",
       "data": "2024-09-18",
@@ -29,7 +62,9 @@
     {
       "id": "agro-north-rj",
       "escopo": "fundo",
-      "tickers": ["AAZQ11"],
+      "tickers": [
+        "AAZQ11"
+      ],
       "tipo": "recuperacao_judicial",
       "severidade": "media",
       "data": "2025-06-01",
@@ -40,7 +75,9 @@
     {
       "id": "cra-stoppe-fidc-caete",
       "escopo": "fundo",
-      "tickers": ["AAZQ11"],
+      "tickers": [
+        "AAZQ11"
+      ],
       "tipo": "inadimplencia",
       "severidade": "media",
       "data": "2024-11-01",
@@ -51,7 +88,9 @@
     {
       "id": "belagricola-pre-2025",
       "escopo": "fundo",
-      "tickers": ["JGPX11"],
+      "tickers": [
+        "JGPX11"
+      ],
       "tipo": "recuperacao_extrajudicial",
       "severidade": "media",
       "data": "2025-12-01",
@@ -62,8 +101,12 @@
     {
       "id": "brasil-bio-fuels-2024",
       "escopo": "fundo",
-      "tickers": ["VCRA11"],
-      "exposicao_pct_pl": {"VCRA11": 0.11},
+      "tickers": [
+        "VCRA11"
+      ],
+      "exposicao_pct_pl": {
+        "VCRA11": 0.11
+      },
       "tipo": "vencimento_antecipado",
       "severidade": "media",
       "data": "2024-02-01",
@@ -74,7 +117,9 @@
     {
       "id": "irim11-incorporacao-irdm11",
       "escopo": "fundo",
-      "tickers": ["IRIM11"],
+      "tickers": [
+        "IRIM11"
+      ],
       "tipo": "reestruturacao",
       "severidade": "media",
       "data": "2025-12-01",
@@ -85,8 +130,12 @@
     {
       "id": "xpid11-concentracao",
       "escopo": "fundo",
-      "tickers": ["XPID11"],
-      "exposicao_pct_pl": {"XPID11": 0.70},
+      "tickers": [
+        "XPID11"
+      ],
+      "exposicao_pct_pl": {
+        "XPID11": 0.7
+      },
       "tipo": "concentracao",
       "severidade": "alta",
       "data": "2026-01-01",
@@ -98,7 +147,10 @@
       "id": "light-rj-2023-2026",
       "escopo": "emissor",
       "emissor_regex": "^LIGHT ",
-      "prefixo_codigo": ["LIGH", "LSVE"],
+      "prefixo_codigo": [
+        "LIGH",
+        "LSVE"
+      ],
       "tipo": "recuperacao_judicial",
       "severidade": "media",
       "data": "2026-09-04",
@@ -110,7 +162,9 @@
       "id": "comerc-waiver-2026",
       "escopo": "emissor",
       "emissor_regex": "^COMERC ",
-      "prefixo_codigo": ["COMR"],
+      "prefixo_codigo": [
+        "COMR"
+      ],
       "tipo": "waiver_covenant",
       "severidade": "media",
       "data": "2026-01-22",
@@ -122,7 +176,9 @@
       "id": "portocem-nfe-2025",
       "escopo": "emissor",
       "emissor_regex": "^PORTOCEM ",
-      "prefixo_codigo": ["PTCE"],
+      "prefixo_codigo": [
+        "PTCE"
+      ],
       "tipo": "monitoramento",
       "severidade": "baixa",
       "data": "2025-06-30",
@@ -134,7 +190,10 @@
       "id": "origem-energia-mtm",
       "escopo": "emissor",
       "emissor_regex": "^ORIGEM ENERGIA",
-      "prefixo_codigo": ["ORIG", "OENA"],
+      "prefixo_codigo": [
+        "ORIG",
+        "OENA"
+      ],
       "tipo": "marcacao_mercado",
       "severidade": "baixa",
       "data": "2026-02-01",
@@ -146,7 +205,10 @@
       "id": "invepar-waiver-2026",
       "escopo": "emissor",
       "emissor_regex": "^INVEPAR|INVESTIMENTOS E PARTICIPACOES EM INFRA",
-      "prefixo_codigo": ["INVP", "IVPR"],
+      "prefixo_codigo": [
+        "INVP",
+        "IVPR"
+      ],
       "tipo": "waiver_covenant",
       "severidade": "alta",
       "data": "2026-08-17",
@@ -158,7 +220,10 @@
       "id": "brisanet-alavancagem",
       "escopo": "emissor",
       "emissor_regex": "^BRISANET",
-      "prefixo_codigo": ["BRST", "BRIT"],
+      "prefixo_codigo": [
+        "BRST",
+        "BRIT"
+      ],
       "tipo": "monitoramento",
       "severidade": "baixa",
       "data": "2025-08-12",
@@ -169,7 +234,21 @@
     {
       "id": "cra-mercado-2026",
       "escopo": "fundo",
-      "tickers": ["KNCA11", "RURA11", "VGIA11", "RZAG11", "SNAG11", "XPCA11", "FGAA11", "VCRA11", "CPTR11", "AAZQ11", "BBGO11", "JGPX11", "EGAF11"],
+      "tickers": [
+        "KNCA11",
+        "RURA11",
+        "VGIA11",
+        "RZAG11",
+        "SNAG11",
+        "XPCA11",
+        "FGAA11",
+        "VCRA11",
+        "CPTR11",
+        "AAZQ11",
+        "BBGO11",
+        "JGPX11",
+        "EGAF11"
+      ],
       "tipo": "setorial",
       "severidade": "baixa",
       "data": "2026-08-01",
