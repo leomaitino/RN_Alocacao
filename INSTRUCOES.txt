@@ -149,8 +149,10 @@ Não precisa de planilha de entrada: tudo vem de fontes públicas.
    taxa de adm, gestor, tir_relatorio (taxa do relatório gerencial).
 2. (opcional) Editar data/listados_eventos_stress.json — novos eventos
    (RJ, waiver, reestruturação, concentração) com severidade e fonte.
-3. Rodar:
-       python scripts/pipeline_listados.py
+3. Rodar (usa só fechamentos, ignora o pregão em andamento):
+       python scripts/pipeline_listados.py --ate ontem
+   Sem --ate, o último preço pode ser intradiário. Aceita também uma data
+   (--ate 2026-12-23).
    Baixa preços/proventos (Yahoo), informe diário CVM dos FI-Infra (cache
    em data/cache_cvm_listados/), informes mensais FII/Fiagro, CDA do mês
    fechado mais recente (look-through FIC → master) e o SND da ANBIMA.

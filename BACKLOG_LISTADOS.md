@@ -60,6 +60,13 @@ vizinha quando v/10 cai na faixa (casos reais: AAZQ11 jun/26, VCRI11 nov/25,
 BINC11 jun/25). Meses faltantes (ex.: KNCA11 abr/26) subestimam o DY 12M;
 a coluna `n_proventos_12m` deixa a lacuna visível.
 
+**Atualização 28/12/2026:** o pipeline remove o mesmo valor lançado duas vezes
+em até 3 dias (`[PROVENTO_DUP]`, caso AZIN11 15 e 16/09/2026) e aceita
+`proventos_manual` no universo para meses que o Yahoo não publicou
+(`[PROVENTO_MANUAL]`; só entra se não houver provento a menos de 10 dias).
+Preenchidos abr e out/2026 de BINC11, IFRI11 e IFRA11 e abr/2026 de KDIF11. O
+JURO11 não pagou em jun e nov/2026 (ausente em duas fontes): não é lacuna.
+
 **Próximo passo:** usar o `Percentual_Dividend_Yield_Mes` do informe mensal
 CVM (FII/Fiagro) para reconstruir o provento mensal (`DY_mes × VP`) e
 preencher meses ausentes; para FI-Infra, cruzar com a variação de cota no

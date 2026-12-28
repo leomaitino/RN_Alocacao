@@ -49,6 +49,7 @@ import re
 import sys
 import unicodedata
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -163,6 +164,11 @@ def corrigir_proventos_yahoo(ticker: str, divs: pd.Series) -> pd.Series:
     if divs is None or len(divs) < 4:
         return divs
     divs = divs.sort_index().copy()
+    # mesmo valor lançado duas vezes em até 3 dias = duplicidade do Yahoo (caso real: AZIN11 15 e 16/09/2026)
+    dup = [i for i in range(1, len(divs)) if (divs.index[i] - divs.index[i - 1]).days <= 3 and abs(divs.iloc[i] - divs.iloc[i - 1]) < 1e-6]
+    if dup:
+        log.warning(f"  [PROVENTO_DUP] {ticker}: removido(s) {[str(divs.index[i].date()) for i in dup]}")
+        divs = divs[[i not in dup for i in range(len(divs))]]
     vals = divs.values.astype(float)
     for i, v in enumerate(vals):
         viz = np.concatenate([vals[max(0, i - 6):i], vals[i + 1:i + 7]])
@@ -176,7 +182,29 @@ def corrigir_proventos_yahoo(ticker: str, divs: pd.Series) -> pd.Series:
     return pd.Series(vals, index=divs.index)
 
 
-def baixar_yahoo(tickers: list[str], anos: int = 5) -> dict:
+def resolver_corte(ate: str | None) -> pd.Timestamp | None:
+    """'ontem' → último pregão anterior a hoje (descarta a barra intradiária); 'AAAA-MM-DD' → até essa data; None → sem corte."""
+    if not ate:
+        return None
+    return pd.Timestamp(HOJE - timedelta(days=1)) if ate == 'ontem' else pd.Timestamp(ate)
+
+
+def completar_proventos(ticker: str, divs: pd.Series, manuais: list[dict] | None) -> pd.Series:
+    """
+    Inclui proventos que o Yahoo não publicou (campo `proventos_manual` do universo:
+    [{"data": ex, "valor": R$/cota, "fonte": ...}]). Só entra se não houver provento
+    do Yahoo a menos de 10 dias da data, para não duplicar se o Yahoo corrigir depois.
+    """
+    for m in manuais or []:
+        dt = pd.Timestamp(m['data'])
+        if len(divs) and (abs(divs.index - dt) <= pd.Timedelta(days=10)).any():
+            continue
+        divs = pd.concat([divs, pd.Series([float(m['valor'])], index=[dt])]).sort_index()
+        log.info(f"  [PROVENTO_MANUAL] {ticker} {dt.date()}: {float(m['valor']):.4f} ({m.get('fonte', '')})")
+    return divs
+
+
+def baixar_yahoo(tickers: list[str], anos: int = 5, corte: pd.Timestamp | None = None, manuais: dict | None = None) -> dict:
     import yfinance as yf
     syms = [t + '.SA' for t in tickers]
     log.info(f"Yahoo: baixando {len(syms)} tickers ({anos} anos, com proventos)...")
@@ -188,6 +216,8 @@ def baixar_yahoo(tickers: list[str], anos: int = 5) -> dict:
             d = raw[s] if isinstance(raw.columns, pd.MultiIndex) else raw
             d = d.copy()
             d.index = pd.to_datetime(d.index).tz_localize(None) if getattr(d.index, 'tz', None) is not None else pd.to_datetime(d.index)
+            if corte is not None:
+                d = d[d.index <= corte]
             px = d['Close'].dropna()
             if px.empty:
                 log.warning(f"  {t}: sem preços no Yahoo"); continue
@@ -195,6 +225,9 @@ def baixar_yahoo(tickers: list[str], anos: int = 5) -> dict:
             divs = d['Dividends'].dropna() if 'Dividends' in d.columns else pd.Series(dtype=float)
             divs = divs[divs > 0]
             divs = corrigir_proventos_yahoo(t, divs)
+            divs = completar_proventos(t, divs, (manuais or {}).get(t))
+            if corte is not None:
+                divs = divs[divs.index <= corte]
             out[t] = {'close': px, 'vol_fin': vol_fin, 'dividends': divs}
         except Exception as e:
             log.warning(f"  {t}: erro Yahoo: {e}")
@@ -350,9 +383,12 @@ def localizar_cdas(cache_dir: Path, forcar: str | None, n_meses: int = CDA_MESES
     """
     cands = [forcar] if forcar else [f"{y}{m:02d}" for (y, m) in (meses_atras(k) for k in range(1, n_meses + 3))]
     out = []
+    destinos = {a: cache_dir / f'cda_fi_{a}.zip' for a in cands}
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        baixou = dict(zip(cands, ex.map(lambda a: baixar_arquivo(CVM_CDA_URL.format(aaaamm=a), destinos[a], max_idade_dias=7, timeout=600), cands)))
     for aaaamm in cands:
-        dest = cache_dir / f'cda_fi_{aaaamm}.zip'
-        ok = baixar_arquivo(CVM_CDA_URL.format(aaaamm=aaaamm), dest, max_idade_dias=7, timeout=600)
+        dest = destinos[aaaamm]
+        ok = baixou[aaaamm]
         # o mês mais recente pode estar publicado só parcialmente (zip de poucos KB) → ignora
         if ok and dest.stat().st_size > 3_000_000:
             out.append((aaaamm, dest))
@@ -379,22 +415,25 @@ def carregar_cda(zip_path: Path) -> dict:
                 if c in d.columns:
                     d[c] = pd.to_numeric(d[c], errors='coerce')
             d = d.reset_index(drop=True)
-            d.attrs['grupos'] = d.groupby('N', sort=False).indices   # CNPJ → posições (acesso O(1) por fundo)
         blocos[k] = d
     log.info(f"  CDA {zip_path.stem[-6:]} carregada: " + ', '.join(f"{k}={len(v)}" for k, v in blocos.items()))
+    # Índice CNPJ → linhas, guardado FORA dos DataFrames: em d.attrs o pandas faz
+    # cópia profunda dele a cada .iloc (era ~1 min por mês de CDA; agora segundos).
+    blocos['_idx'] = {k: d.groupby('N', sort=False).indices for k, d in blocos.items() if not d.empty}
     return blocos
 
 
-def _linhas(d: pd.DataFrame, n: str) -> pd.DataFrame:
+def _linhas(blocos: dict, bloco: str, n: str) -> pd.DataFrame:
     """Linhas do CNPJ `n` num bloco da CDA, usando o índice montado em carregar_cda."""
+    d = blocos.get(bloco)
     if d is None or d.empty:
         return pd.DataFrame()
-    idx = d.attrs.get('grupos', {}).get(n)
+    idx = blocos['_idx'].get(bloco, {}).get(n)
     return d.iloc[idx] if idx is not None and len(idx) else d.iloc[0:0]
 
 
 def pl_cda(blocos: dict, n: str) -> float | None:
-    s = _linhas(blocos.get('PL', pd.DataFrame()), n)
+    s = _linhas(blocos, 'PL', n)
     if s.empty:
         return None
     v = s['VL_PATRIM_LIQ'].iloc[0]
@@ -405,9 +444,9 @@ def posicoes_diretas(blocos: dict, n: str) -> list[dict]:
     """Posições diretas de um CNPJ na CDA (todos os blocos relevantes), já classificadas."""
     out = []
     for bloco, d in blocos.items():
-        if bloco in ('PL', 'CONFID') or d.empty:
+        if bloco in ('PL', 'CONFID', '_idx') or d.empty:
             continue
-        s = _linhas(d, n)
+        s = _linhas(blocos, bloco, n)
         for _, r in s.iterrows():
             v = r.get('VL_MERC_POS_FINAL')
             if v is None or pd.isna(v) or v == 0:
@@ -436,7 +475,7 @@ def posicoes_diretas(blocos: dict, n: str) -> list[dict]:
 
 
 def confidencial_cda(blocos: dict, n: str) -> float:
-    s = _linhas(blocos.get('CONFID', pd.DataFrame()), n)
+    s = _linhas(blocos, 'CONFID', n)
     return float(s['VL_MERC_POS_FINAL'].sum()) if len(s) else 0.0
 
 
@@ -758,6 +797,7 @@ def main():
     ap.add_argument('--cda', default=None, help='AAAAMM da CDA (padrão: mais recente disponível)')
     ap.add_argument('--sem-cda', action='store_true')
     ap.add_argument('--sem-yahoo', action='store_true')
+    ap.add_argument('--ate', default=None, help="corte dos preços: 'ontem' (último fechamento, ignora o pregão em andamento) ou AAAA-MM-DD")
     args = ap.parse_args()
 
     out_dir = Path(args.output); cache = out_dir / 'cache_cvm_listados'; cache.mkdir(parents=True, exist_ok=True)
@@ -768,7 +808,8 @@ def main():
     por_ticker = {f['ticker']: f for f in fundos}
 
     # ---- Yahoo
-    yahoo = {} if args.sem_yahoo else baixar_yahoo([f['ticker'] for f in fundos], anos=args.anos_preco)
+    yahoo = {} if args.sem_yahoo else baixar_yahoo([f['ticker'] for f in fundos], anos=args.anos_preco, corte=resolver_corte(args.ate),
+                                                    manuais={f['ticker']: f.get('proventos_manual') for f in fundos})
 
     # ---- CVM diário (FI-Infra)
     cn_fi = {f['cnpj'] for f in fundos if f['tipo'] == 'FI-Infra'}
